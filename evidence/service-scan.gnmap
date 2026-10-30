@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Sat Oct 24 10:13:39 2026 as: /usr/lib/nmap/nmap -Pn -n -sV --reason -p 22,80 -oA /home/kali/network-security-assessment/evidence/service-scan 192.168.82.129
+Host: 192.168.82.129 ()	Status: Up
+Host: 192.168.82.129 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.2p1 Ubuntu 2ubuntu3.6 (Ubuntu Linux; protocol 2.0)/, 80/open/tcp//http//nginx/
+# Nmap done at Sat Oct 24 10:13:45 2026 -- 1 IP address (1 host up) scanned in 6.36 seconds

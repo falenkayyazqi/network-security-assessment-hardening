@@ -1,0 +1,11 @@
+# Nmap 7.99 scan initiated Sat Oct 24 10:15:09 2026 as: /usr/lib/nmap/nmap -Pn -n -sS -p- -T4 --reason -oA /home/kali/network-security-assessment/evidence/tcp-scan 192.168.82.129
+Nmap scan report for 192.168.82.129
+Host is up, received arp-response (0.00034s latency).
+Not shown: 65532 filtered tcp ports (no-response)
+PORT     STATE  SERVICE REASON
+22/tcp   open   ssh     syn-ack ttl 64
+80/tcp   open   http    syn-ack ttl 64
+3000/tcp closed ppp     reset ttl 64
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+
+# Nmap done at Sat Oct 24 10:16:37 2026 -- 1 IP address (1 host up) scanned in 87.66 seconds

@@ -1,0 +1,22 @@
+Nginx configuration verification
+2026-10-24T20:48:04+07:00
+
+Nginx version
+nginx version: nginx/1.28.3 (Ubuntu)
+
+Service status
+active
+
+Configuration test
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Configuration test: PASS
+
+Relevant Configuration
+3:# configuration file /etc/nginx/nginx.conf:
+25:	server_tokens off;
+89:# configuration file /etc/nginx/mime.types:
+192:# configuration file /etc/nginx/sites-enabled/default:
+217:	add_header X-Content-Type-Options "nosniff" always;
+218:	add_header X-Frame-Options "SAMEORIGIN" always;
+219:	add_header Referrer-Policy "Strict-origin-when-cross-origin" always;

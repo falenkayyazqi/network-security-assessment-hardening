@@ -1,0 +1,17 @@
+Network interfaces
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.82.130/24 fe80::f5eb:12d8:6264:ae69/64 
+
+Routing
+192.168.82.0/24 dev eth0 proto kernel scope link src 192.168.82.130 metric 100 
+
+Ubuntu connectivity
+PING 192.168.82.129 (192.168.82.129) 56(84) bytes of data.
+64 bytes from 192.168.82.129: icmp_seq=1 ttl=64 time=0.618 ms
+64 bytes from 192.168.82.129: icmp_seq=2 ttl=64 time=0.367 ms
+64 bytes from 192.168.82.129: icmp_seq=3 ttl=64 time=0.376 ms
+64 bytes from 192.168.82.129: icmp_seq=4 ttl=64 time=0.327 ms
+
+--- 192.168.82.129 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3076ms
+rtt min/avg/max/mdev = 0.327/0.422/0.618/0.114 ms
