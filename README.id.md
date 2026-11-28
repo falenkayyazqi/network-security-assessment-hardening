@@ -1,85 +1,50 @@
-# Penilaian Keamanan Jaringan dan Hardening
+# Network Security Assessment
 
-Proyek penilaian keamanan jaringan dan hardening yang dilakukan pada lab VMware terkontrol. Pengujian mencakup penemuan layanan, hardening SSH, konfigurasi firewall host, hardening Nginx, dan verifikasi setelah perubahan.
+Audit dan hardening Ubuntu Server di lab VMware. Pengujian mencakup SSH, UFW, Nginx, dan pemindaian port dari Kali Linux.
 
-## Lingkungan lab
+**Lab**
 
-| Komponen | Detail |
+| Perangkat | Alamat |
 |---|---|
-| Mesin pengujian | Kali Linux — `192.168.82.130` |
-| Target | Ubuntu Server — `192.168.82.129` |
-| Jaringan lab | `192.168.82.0/24` |
-| Virtualisasi | VMware |
-| Layanan yang dinilai | OpenSSH, Nginx, UFW |
+| Kali Linux | `192.168.82.130` |
+| Ubuntu Server | `192.168.82.129` |
+| Subnet | `192.168.82.0/24` |
 
-Lingkungan audit Ubuntu melaporkan Ubuntu `26.04.1 LTS` dan kernel `7.0.0-38-generic`, lihat [`evidence/environment.txt`](evidence/environment.txt).
+Detail sistem ada di [`evidence/environment.txt`](evidence/environment.txt).
 
-## Tujuan
+## Hasil
 
-- Mengidentifikasi layanan TCP yang terbuka dan versi layanannya.
-- Meninjau dan memperkuat pengaturan autentikasi SSH.
-- Menerapkan aturan firewall host dengan kebijakan default menolak koneksi masuk.
-- Mengurangi pengungkapan versi Nginx dan menambahkan header keamanan HTTP.
-- Memvalidasi perubahan melalui pemeriksaan konfigurasi, status layanan, respons HTTP, autentikasi SSH, dan Nmap.
-
-## Metodologi
-
-`Reconnaissance → Penilaian Konfigurasi → Hardening → Validasi → Verifikasi Jaringan`
-
-## Ringkasan hasil
-
-| Area | Hasil berdasarkan bukti saat ini |
+| Area | Hasil |
 |---|---|
-| SSH | Sintaks konfigurasi valid, layanan aktif, login root dan autentikasi password dinonaktifkan, autentikasi dengan SSH key berhasil untuk akun yang diuji |
-| UFW | Aktif, kebijakan default koneksi masuk `deny`, koneksi keluar `allow`, aturan TCP/22, TCP/80, dan TCP/3000 diizinkan dari subnet lab |
-| Nginx | Layanan aktif, `nginx -t` berhasil, `server_tokens off`, tiga header keamanan dikonfigurasi |
-| HTTP | `200 OK`, `Server: nginx`, header `X-Content-Type-Options`, `X-Frame-Options`, dan `Referrer-Policy` dikembalikan |
-| Pemindaian TCP | TCP/22 dan TCP/80 terbuka, TCP/3000 tertutup, 65.532 port TCP berstatus filtered |
+| SSH | Password authentication dan root login dinonaktifkan. Public-key login berhasil untuk akun `user`. |
+| UFW | Aktif. Incoming default `deny`, outgoing default `allow`. |
+| Nginx | Service aktif, `nginx -t` berhasil, `server_tokens off`, dan tiga security headers terpasang. |
+| HTTP | Mengembalikan `200 OK` dengan header `Server: nginx`. |
+| Nmap | TCP/22 dan TCP/80 terbuka; TCP/3000 tertutup; 65.532 port berstatus `filtered`. |
 
-Aturan allow TCP/3000 sengaja dipertahankan: port tersebut dicadangkan untuk proyek lanjutan yang direncanakan. Belum ada layanan yang menerima koneksi di port itu, sehingga pemindaian melaporkannya tertutup. Setelah ada aplikasi yang memakai port tersebut, port itu akan dapat dijangkau dari seluruh subnet lab. Status port `filtered` pada hasil pemindaian tidak dengan sendirinya membuktikan bahwa UFW adalah satu-satunya mekanisme penyaringan.
+UFW masih mengizinkan TCP/3000 dari subnet lab untuk kebutuhan proyek berikutnya. Belum ada service yang menggunakan port tersebut, sehingga Nmap menandainya `closed`. Jika service dijalankan, port itu dapat diakses dari subnet lab.
 
-## Temuan
+## Findings
 
-- [Hardening Keamanan SSH](findings/ssh-hardening.id.md)
-- [Hardening Firewall UFW](findings/firewall-hardening.id.md)
-- [Hardening Keamanan Nginx](findings/nginx-hardening.id.md)
+- [SSH Hardening](findings/ssh-hardening.id.md)
+- [UFW Hardening](findings/firewall-hardening.id.md)
+- [Nginx Hardening](findings/nginx-hardening.id.md)
+- [Laporan Penilaian Keamanan](reports/it-security-hardening-assessment.id.md)
 
-## Bukti
+## Evidence
 
-Output teks, hasil Nmap, dan screenshot disimpan di [`evidence/`](evidence/). Screenshot utama ditampilkan di bawah dan disimpan pada folder [`Screenshots/`](evidence/Screenshots/).
+Folder [`evidence/`](evidence/) berisi output konfigurasi, hasil konektivitas, Nmap, dan screenshot. Hasil reconnaissance awal tersimpan di [`recon/`](recon/).
 
-### Konfigurasi SSH
+Screenshot utama:
 
-![Konfigurasi SSH efektif](evidence/Screenshots/ssh-configuration.png)
+| Pengujian | Bukti |
+|---|---|
+| SSH configuration | ![SSH configuration](evidence/Screenshots/ssh-configuration.png) |
+| SSH key authentication | ![SSH key authentication](evidence/Screenshots/ssh-key-authentication.png) |
+| UFW | ![UFW status](evidence/Screenshots/ufw-status.png) |
+| Nginx | ![Nginx configuration](evidence/Screenshots/nginx-configuration.png) |
+| HTTP headers | ![HTTP headers](evidence/Screenshots/http-headers.png) |
+| Nmap service scan | ![Service scan](evidence/Screenshots/service-scan.png) |
+| Full TCP scan | ![TCP scan](evidence/Screenshots/tcp-scan.png) |
 
-### Autentikasi SSH key berhasil
-
-![Autentikasi SSH key berhasil](evidence/Screenshots/ssh-key-authentication.png)
-
-### Status firewall UFW
-
-![Status UFW](evidence/Screenshots/ufw-status.png)
-
-### Konfigurasi Nginx
-
-![Konfigurasi Nginx](evidence/Screenshots/nginx-configuration.png)
-
-### Verifikasi header HTTP
-
-![Header HTTP](evidence/Screenshots/http-headers.png)
-
-### Pemindaian layanan
-
-![Pemindaian layanan Nmap](evidence/Screenshots/service-scan.png)
-
-### Pemindaian seluruh port TCP
-
-![Pemindaian seluruh port TCP](evidence/Screenshots/tcp-scan.png)
-
-## Tools
-
-Nmap, OpenSSH, UFW, Nginx, curl, utilitas command-line Linux, Kali Linux, Ubuntu Server, dan VMware.
-
-## Ruang lingkup dan disclaimer
-
-Pengujian dilakukan terhadap mesin virtual Ubuntu milik penulis dalam lab VMware terkontrol. Hasil menggambarkan kondisi lab yang diamati pada waktu pengujian dan tidak boleh digeneralisasi ke host atau lingkungan lain.
+[English version](README.md)

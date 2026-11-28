@@ -1,29 +1,38 @@
-# Penilaian Hardening Keamanan Nginx
+# Nginx Hardening
 
-## Ruang lingkup
+Nginx pada Ubuntu Server `192.168.82.129` diuji dari Kali Linux `192.168.82.130`.
 
-Nginx pada Ubuntu Server `192.168.82.129`, dinilai dari Kali Linux `192.168.82.130` dalam lab VMware.
+## Konfigurasi
 
-## Temuan historis
-
-Catatan proyek awal menyebutkan bahwa header HTTP `Server` sebelumnya mengungkapkan `nginx/1.28.3 (Ubuntu)`. Audit saat ini memverifikasi kondisi setelah hardening. Respons HTTP mentah dari kondisi awal tidak terdapat dalam arsip audit saat ini, sehingga kondisi sebelum hardening dilaporkan sebagai dokumentasi historis proyek, bukan sebagai bukti yang divalidasi ulang.
-
-## Validasi konfigurasi saat ini
-
-Bukti audit [`../evidence/nginx-configuration.txt`](../evidence/nginx-configuration.txt) mencatat bahwa Nginx aktif dan `nginx -t` berhasil. Konfigurasi efektif mencakup `server_tokens off` serta header berikut:
+Nginx aktif dan `nginx -t` berhasil. Konfigurasi menggunakan `server_tokens off` dan tiga HTTP security headers:
 
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: SAMEORIGIN`
 - `Referrer-Policy: Strict-origin-when-cross-origin`
 
-![Konfigurasi Nginx dan validasi sintaks](../evidence/Screenshots/nginx-configuration.png)
+Detailnya ada di [`../evidence/nginx-configuration.txt`](../evidence/nginx-configuration.txt).
 
-## Verifikasi HTTP
+![Nginx configuration](../evidence/Screenshots/nginx-configuration.png)
 
-Respons saat ini pada [`../evidence/http-headers.txt`](../evidence/http-headers.txt) mengembalikan `HTTP/1.1 200 OK`, `Server: nginx`, dan tiga header keamanan di atas. Ejaan dan kapitalisasi header dipertahankan sesuai hasil pengamatan.
+## Uji HTTP
 
-![Verifikasi header respons HTTP](../evidence/Screenshots/http-headers.png)
+Endpoint mengembalikan `HTTP/1.1 200 OK`. Header yang terlihat:
 
-## Penilaian
+```http
+Server: nginx
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: Strict-origin-when-cross-origin
+```
 
-Bukti saat ini mendukung bahwa Nginx tetap tersedia, validasi sintaks konfigurasi berhasil, pengungkapan versi dikurangi pada header HTTP `Server`, dan header keamanan yang disebutkan tersedia. Header tersebut merupakan kontrol defense-in-depth dan tidak dengan sendirinya membuktikan bahwa seluruh aplikasi web aman.
+Hasil lengkap: [`../evidence/http-headers.txt`](../evidence/http-headers.txt).
+
+![HTTP response headers](../evidence/Screenshots/http-headers.png)
+
+## Hasil
+
+`server_tokens off` menyembunyikan versi lengkap Nginx dari header `Server`. Ketiga security headers juga muncul pada respons yang diuji.
+
+Catatan proyek menyebut versi Nginx sebelumnya tampil sebagai `nginx/1.28.3 (Ubuntu)`.
+
+[English version](nginx-hardening.md)

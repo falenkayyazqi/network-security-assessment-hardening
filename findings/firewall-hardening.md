@@ -1,45 +1,49 @@
-# UFW Firewall Hardening Assessment
+# UFW Firewall Hardening
 
-Language: English | [Versi Bahasa Indonesia](firewall-hardening.id.md)
+UFW on Ubuntu Server `192.168.82.129` was checked from Kali Linux on the lab network.
 
-## Scope
+## Configuration
 
-UFW on Ubuntu Server `192.168.82.129`, verified from an isolated VMware lab network. Kali Linux `192.168.82.130` was the assessment workstation.
+UFW is active with these settings:
 
-## Historical condition and remediation
+- Incoming default: `deny`
+- Outgoing default: `allow`
+- Routed traffic: `disabled`
+- Logging: `low`
 
-The original project notes report that UFW was inactive before hardening. The current audit verifies the resulting firewall state, the original inactive-state output is not part of the current evidence archive.
+Rules allowing traffic from `192.168.82.0/24`:
 
-## Current firewall configuration
-
-[`../evidence/ufw-configuration.txt`](../evidence/ufw-configuration.txt) records UFW as active, with logging enabled at low level, default incoming policy `deny`, default outgoing policy `allow`, and routed traffic disabled. The current rules allow TCP ports 22, 80, and 3000 from `192.168.82.0/24`.
-
-| Port | Current rule | Service context |
+| Port | Service | Action |
 |---|---|---|
-| TCP/22 | Allow from `192.168.82.0/24` | SSH |
-| TCP/80 | Allow from `192.168.82.0/24` | HTTP/Nginx |
-| TCP/3000 | Allow from `192.168.82.0/24` | Intentionally allowed for a planned follow-up project; no service was listening during this scan |
+| TCP/22 | SSH | Allow |
+| TCP/80 | HTTP/Nginx | Allow |
+| TCP/3000 | Follow-up project application | Allow |
 
-Current UFW status and rules:
+See [`../evidence/ufw-configuration.txt`](../evidence/ufw-configuration.txt) for the full configuration.
 
-![UFW status and rules](../evidence/Screenshots/ufw-status.png)
+![UFW status](../evidence/Screenshots/ufw-status.png)
 
-## Network verification
+## Nmap Results
 
-The service scan found TCP/22 and TCP/80 open. The full TCP scan found 65,532 TCP ports filtered, TCP/22 and TCP/80 open, and TCP/3000 closed. See [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) and [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap). The screenshots below provide a quick visual summary of both scans.
+| Port | State |
+|---|---|
+| TCP/22 | `open` |
+| TCP/80 | `open` |
+| TCP/3000 | `closed` |
+| Remaining 65,532 ports | `filtered` |
+
+TCP/3000 remains allowed for a follow-up project, but no service is listening on it yet. If an application starts using the port, it will be reachable from the entire lab subnet.
+
+Full results: [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) and [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
 
 ![Nmap service scan](../evidence/Screenshots/service-scan.png)
 
 ![Full TCP scan](../evidence/Screenshots/tcp-scan.png)
 
-The scan is consistent with limited exposure, but a port scan alone does not prove that every filtered port is blocked solely by UFW.
+## Follow-up
 
-## Finding and recommendation
+Keep rules for services that are actually in use. Remove the TCP/3000 rule when the follow-up project no longer needs it.
 
-**Finding:** UFW was reportedly inactive before hardening. **Status:** the current audit confirms UFW is active and applying a default-deny incoming policy.
+Earlier project notes say UFW was inactive. The current configuration shows it is enabled.
 
-**Recommendation:** retain explicit rules only for services required by the lab. Review the TCP/3000 rule and remove it only after confirming that Juice Shop or another service no longer needs access.
-
-## Conclusion
-
-The current evidence verifies an active UFW configuration with restrictive default inbound behavior and lab-subnet allow rules. The extra TCP/3000 allow rule should be reviewed to keep the configuration aligned with the intended service scope.
+[Versi Bahasa Indonesia](firewall-hardening.id.md)

@@ -1,15 +1,19 @@
-# Indeks Bukti
+# Evidence Index
 
-| File | Tujuan |
+| File | Keterangan |
 |---|---|
-| `environment.txt` | Informasi OS Ubuntu, interface, route, memori, dan disk |
-| `connectivity.txt` | Konteks jaringan Kali dan hasil ping ke Ubuntu |
-| `ssh-hardening.txt` | Pengaturan SSH efektif, validasi sintaks, status layanan, dan listener |
-| `ssh-key-authentication.txt` | `SSH_KEY_AUTH_SUCCESS`, hostname `Falen-Vmware`, user `user`, dan exit status `0` |
-| `ufw-configuration.txt` | Status UFW, kebijakan default, dan aturan aktif |
-| `nginx-configuration.txt` | Versi Nginx, status layanan, validasi sintaks, dan direktif terkait |
-| `http-headers.txt` | Header respons HTTP yang diamati |
-| `service-scan.nmap`, `.xml`, `.gnmap` | Hasil pemindaian Nmap untuk TCP/22 dan TCP/80 |
-| `tcp-scan.nmap`, `.xml`, `.gnmap` | Hasil pemindaian seluruh port TCP |
-| `configuration-backups.txt` | Status ketersediaan backup SSH/Nginx |
-| [`Screenshots/`](Screenshots/) | Screenshot terminal dari bukti terkait |
+| `environment.txt` | OS, network interface, route, memori, dan disk Ubuntu |
+| `connectivity.txt` | Informasi jaringan Kali dan hasil ping ke Ubuntu |
+| `ssh-hardening.txt` | Konfigurasi efektif, hasil `sshd -t`, status SSH, dan listener |
+| `ssh-key-authentication.txt` | Output uji SSH key sebelumnya; exit status kosong |
+| `ufw-configuration.txt` | Status UFW, default policy, dan aturan |
+| `nginx-configuration.txt` | Versi, status service, hasil `nginx -t`, dan konfigurasi |
+| `http-headers.txt` | Header respons HTTP |
+| `service-scan.nmap`, `.xml`, `.gnmap` | Hasil Nmap untuk TCP/22 dan TCP/80 |
+| `tcp-scan.nmap`, `.xml`, `.gnmap` | Hasil full TCP port scan |
+| `configuration-backups.txt` | Informasi backup konfigurasi SSH dan Nginx |
+| [`Screenshots/`](Screenshots/) | Screenshot konfigurasi dan hasil pengujian |
+
+Bukti login SSH key yang berhasil dengan exit status `0` ada di `Screenshots/ssh-key-authentication.png`.
+
+[English version](README.md)

@@ -1,20 +1,12 @@
-# SSH Security Hardening Assessment
+# SSH Hardening
 
-Language: English | [Versi Bahasa Indonesia](ssh-hardening.id.md)
+Ubuntu Server `192.168.82.129` was tested from Kali Linux `192.168.82.130` over the lab subnet `192.168.82.0/24`.
 
-## Scope
+## Configuration
 
-Assessment of OpenSSH on Ubuntu Server `192.168.82.129` from Kali Linux `192.168.82.130` in a VMware lab network (`192.168.82.0/24`). Testing was limited to the lab host.
+Earlier project notes list password authentication as enabled, `PermitRootLogin prohibit-password`, and `MaxAuthTries 6`. The effective configuration after hardening is:
 
-## Historical assessment
-
-The earlier reconnaissance records in [`../recon/ssh-open-scan.txt`](../recon/ssh-open-scan.txt) and [`../recon/ssh-version-scan.txt`](../recon/ssh-version-scan.txt) document SSH service discovery in September 2026. The original assessment notes report password authentication enabled, root login set to `prohibit-password`, and `MaxAuthTries` set to 6 before hardening. Those initial configuration values are recorded in the project notes, the current audit package does not include a raw capture of the original `sshd -T` output.
-
-## Hardening and current verification
-
-The current audit evidence at [`../evidence/ssh-hardening.txt`](../evidence/ssh-hardening.txt) records a successful SSH configuration syntax test and the following effective settings:
-
-| Setting | Current effective value |
+| Setting | Value |
 |---|---|
 | `PermitRootLogin` | `no` |
 | `MaxAuthTries` | `3` |
@@ -23,20 +15,26 @@ The current audit evidence at [`../evidence/ssh-hardening.txt`](../evidence/ssh-
 | `KbdInteractiveAuthentication` | `no` |
 | SSH service | `active` |
 
-Screenshot of the effective SSH configuration:
+The `sshd -t` syntax check passed. See [`../evidence/ssh-hardening.txt`](../evidence/ssh-hardening.txt).
 
-![Effective SSH configuration](../evidence/Screenshots/ssh-configuration.png)
+![SSH configuration](../evidence/Screenshots/ssh-configuration.png)
 
-Successful public-key authentication from Kali:
+## Login Test
 
-![Successful SSH key authentication](../evidence/Screenshots/ssh-key-authentication.png)
+Public-key authentication was tested from Kali with password authentication disabled in the SSH client command. Login succeeded for `user`; the output showed `SSH_KEY_AUTH_SUCCESS`, hostname `Falen-Vmware`, and exit status `0`.
 
-Public-key authentication was subsequently tested from Kali with password authentication disabled for that client invocation. The command returned `SSH_KEY_AUTH_SUCCESS`, hostname `Falen-Vmware`, username `user`, and exit status `0`. This result is visible in the supplied terminal screenshot [`../evidence/Screenshots/ssh-key-authentication.png`](../evidence/Screenshots/ssh-key-authentication.png). The saved text file from the earlier audit run has an empty exit-status field, the later screenshot/output supersedes that incomplete capture.
+![SSH key authentication](../evidence/Screenshots/ssh-key-authentication.png)
 
-## Network verification
+The earlier [`../evidence/ssh-key-authentication.txt`](../evidence/ssh-key-authentication.txt) file has a blank exit-status field. Use the screenshot above as the successful-login evidence.
 
-The current service scan found TCP/22 open and identified OpenSSH `10.2p1 Ubuntu 2ubuntu3.6`. See [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap). The full TCP scan also found TCP/22 open, see [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
+## Network Scan
 
-## Assessment
+Nmap found TCP/22 open and identified OpenSSH `10.2p1 Ubuntu 2ubuntu3.6`. Results are in [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) and [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
 
-The current evidence supports that the effective SSH configuration is hardened as listed and that key-based login succeeds for the tested `user` account. These controls reduce exposure to password guessing and prevent direct root SSH login. They do not by themselves establish that all SSH-related risks are eliminated.
+![Nmap service scan](../evidence/Screenshots/service-scan.png)
+
+## Result
+
+Password authentication and direct root login are disabled. SSH key login worked for the tested account, and the authentication-attempt limit is now three.
+
+[Versi Bahasa Indonesia](ssh-hardening.id.md)

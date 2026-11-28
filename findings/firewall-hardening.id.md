@@ -1,39 +1,49 @@
-# Penilaian Hardening Firewall UFW
+# UFW Firewall Hardening
 
-## Ruang lingkup
+UFW pada Ubuntu Server `192.168.82.129` diperiksa dari Kali Linux di jaringan lab.
 
-UFW pada Ubuntu Server `192.168.82.129`, diverifikasi dari jaringan lab VMware terisolasi. Kali Linux `192.168.82.130` digunakan sebagai mesin pengujian.
+## Konfigurasi
 
-## Kondisi historis dan perbaikan
+UFW aktif dengan pengaturan berikut:
 
-Catatan proyek awal menyebutkan bahwa UFW sebelumnya tidak aktif. Audit saat ini memverifikasi kondisi firewall setelah hardening, output asli yang menunjukkan status tidak aktif tidak terdapat di arsip bukti audit saat ini.
+- Incoming default: `deny`
+- Outgoing default: `allow`
+- Routed traffic: `disabled`
+- Logging: `low`
 
-## Konfigurasi firewall saat ini
+Aturan yang mengizinkan akses dari `192.168.82.0/24`:
 
-[`../evidence/ufw-configuration.txt`](../evidence/ufw-configuration.txt) mencatat bahwa UFW aktif, logging berada pada level rendah, kebijakan default koneksi masuk adalah `deny`, koneksi keluar `allow`, dan trafik routing dinonaktifkan. Aturan saat ini mengizinkan TCP port 22, 80, dan 3000 dari `192.168.82.0/24`.
-
-| Port | Aturan saat ini | Konteks layanan |
+| Port | Service | Status |
 |---|---|---|
-| TCP/22 | Izinkan dari `192.168.82.0/24` | SSH |
-| TCP/80 | Izinkan dari `192.168.82.0/24` | HTTP/Nginx |
-| TCP/3000 | Izinkan dari `192.168.82.0/24` | Sengaja diizinkan untuk proyek lanjutan yang direncanakan, tidak ada layanan yang terhubung saat pemindaian |
+| TCP/22 | SSH | Allow |
+| TCP/80 | HTTP/Nginx | Allow |
+| TCP/3000 | Aplikasi proyek lanjutan | Allow |
 
-![Status dan aturan UFW](../evidence/Screenshots/ufw-status.png)
+Detail konfigurasi ada di [`../evidence/ufw-configuration.txt`](../evidence/ufw-configuration.txt).
 
-## Verifikasi jaringan
+![UFW status](../evidence/Screenshots/ufw-status.png)
 
-Pemindaian layanan menemukan TCP/22 dan TCP/80 terbuka. Pemindaian seluruh port TCP menemukan 65.532 port berstatus filtered, TCP/22 dan TCP/80 terbuka, serta TCP/3000 tertutup. Lihat [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) dan [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap). Hasil ini konsisten dengan paparan layanan yang terbatas, tetapi pemindaian port saja tidak membuktikan bahwa seluruh port filtered diblokir hanya oleh UFW.
+## Hasil Nmap
 
-![Pemindaian layanan Nmap](../evidence/Screenshots/service-scan.png)
+| Port | Hasil |
+|---|---|
+| TCP/22 | `open` |
+| TCP/80 | `open` |
+| TCP/3000 | `closed` |
+| 65.532 port lainnya | `filtered` |
 
-![Pemindaian seluruh port TCP](../evidence/Screenshots/tcp-scan.png)
+TCP/3000 masih diizinkan untuk kebutuhan proyek berikutnya, tetapi belum ada service yang aktif di port tersebut. Jika nanti digunakan, akses akan terbuka untuk seluruh subnet lab.
 
-## Temuan dan rekomendasi
+Hasil lengkap: [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) dan [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
 
-**Temuan:** UFW dilaporkan tidak aktif sebelum hardening. **Status:** audit saat ini mengonfirmasi bahwa UFW aktif dan menerapkan kebijakan default menolak koneksi masuk.
+![Nmap service scan](../evidence/Screenshots/service-scan.png)
 
-**Rekomendasi:** pertahankan hanya aturan eksplisit untuk layanan yang diperlukan oleh lab. Tinjau aturan TCP/3000 dan hapus hanya setelah memastikan Juice Shop atau layanan lain tidak lagi membutuhkannya.
+![Full TCP scan](../evidence/Screenshots/tcp-scan.png)
 
-## Kesimpulan
+## Tindak Lanjut
 
-Bukti saat ini memverifikasi konfigurasi UFW aktif dengan perilaku default inbound yang ketat dan aturan allow untuk subnet lab. Aturan allow TCP/3000 perlu ditinjau agar konfigurasi tetap sesuai dengan ruang lingkup layanan yang dimaksud.
+Pertahankan aturan untuk service yang memang digunakan. Setelah proyek lanjutan tidak lagi membutuhkan TCP/3000, hapus aturan tersebut.
+
+Catatan proyek menyebut UFW sebelumnya tidak aktif. Konfigurasi yang tercatat saat ini menunjukkan UFW sudah aktif.
+
+[English version](firewall-hardening.md)
