@@ -1,0 +1,21 @@
+2026-12-05T14:16:36+07:00
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.82.130            
+80/tcp                     ALLOW IN    192.168.82.130            
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.82.130            
+[ 2] 80/tcp                     ALLOW IN    192.168.82.130            
+
+Added user rules (see 'ufw status' for running firewall):
+ufw allow from 192.168.82.130 to any port 22 proto tcp
+ufw allow from 192.168.82.130 to any port 80 proto tcp

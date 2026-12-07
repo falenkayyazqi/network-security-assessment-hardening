@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 05 Dec 2026 07:45:00 GMT
+Content-Type: text/html
+Content-Length: 615
+Last-Modified: Fri, 11 Sep 2026 15:02:09 GMT
+Connection: keep-alive
+ETag: "6aa417f1-267"
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: Strict-origin-when-cross-origin
+Accept-Ranges: bytes
+

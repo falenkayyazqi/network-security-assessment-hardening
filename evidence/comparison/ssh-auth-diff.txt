@@ -1,0 +1,20 @@
+--- /home/kali/nsa-work/evidence/baseline/nmap/ssh-auth-methods.txt	2026-12-04 21:56:07.448322720 +0700
++++ /home/kali/nsa-work/evidence/retest/nmap/ssh-auth-methods.txt	2026-12-05 14:43:43.215885658 +0700
+@@ -1,13 +1,12 @@
+-# Nmap 7.99 scan initiated Fri Dec  4 21:56:07 2026 as: /usr/lib/nmap/nmap --privileged -Pn -n -p22 --script ssh-auth-methods --script-args ssh.user=user -oN /home/kali/nsa-work/evidence/baseline/nmap/ssh-auth-methods.txt 192.168.82.129
++# Nmap 7.99 scan initiated Sat Dec  5 14:43:43 2026 as: /usr/lib/nmap/nmap --privileged -Pn -n -p22 --script ssh-auth-methods --script-args ssh.user=user -oN /home/kali/nsa-work/evidence/retest/nmap/ssh-auth-methods.txt 192.168.82.129
+ Nmap scan report for 192.168.82.129
+-Host is up (0.00032s latency).
++Host is up (0.00034s latency).
+ 
+ PORT   STATE SERVICE
+ 22/tcp open  ssh
+ | ssh-auth-methods: 
+ |   Supported authentication methods: 
+-|     publickey
+-|_    password
++|_    publickey
+ MAC Address: 00:0C:29:EE:FE:DC (VMware)
+ 
+-# Nmap done at Fri Dec  4 21:56:07 2026 -- 1 IP address (1 host up) scanned in 0.21 seconds
++# Nmap done at Sat Dec  5 14:43:43 2026 -- 1 IP address (1 host up) scanned in 0.22 seconds

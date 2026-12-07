@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Sat Oct 24 10:15:09 2026 as: /usr/lib/nmap/nmap -Pn -n -sS -p- -T4 --reason -oA /home/kali/network-security-assessment/evidence/tcp-scan 192.168.82.129
-Host: 192.168.82.129 ()	Status: Up
-Host: 192.168.82.129 ()	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 3000/closed/tcp//ppp///	Ignored State: filtered (65532)
-# Nmap done at Sat Oct 24 10:16:37 2026 -- 1 IP address (1 host up) scanned in 87.66 seconds

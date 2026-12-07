@@ -1,0 +1,36 @@
+POST-REBOOT VALIDATION
+2026-12-05T15:44:11+07:00
+7.0.0-44-generic
+ 15:44:11 up 1 min,  1 user,  load average: 1.69, 1.10, 0.44
+active
+active
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.82.130            
+80/tcp                     ALLOW IN    192.168.82.130            
+
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                         
+udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=531,fd=18))                                      
+udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=531,fd=16))                                      
+udp   UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*    users:(("avahi-daemon",pid=1025,fd=12))                                        
+udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1129,fd=4))                                              
+udp   UNCONN 0      0               [::]:5353         [::]:*    users:(("avahi-daemon",pid=1025,fd=13))                                        
+udp   UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=1129,fd=5))                                              
+tcp   LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=1231,fd=7))                                                
+tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=531,fd=17))                                      
+tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=531,fd=19))                                      
+tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1278,fd=3),("systemd",pid=1,fd=103))                        
+tcp   LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1306,fd=5),("nginx",pid=1305,fd=5),("nginx",pid=1304,fd=5))
+tcp   LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=1231,fd=6))                                                
+tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1278,fd=4),("systemd",pid=1,fd=104))                        
+tcp   LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=1306,fd=6),("nginx",pid=1305,fd=6),("nginx",pid=1304,fd=6))
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no

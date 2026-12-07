@@ -1,0 +1,10 @@
+=== PRE-REBOOT VALIDATION ===
+2026-12-05T15:32:36+07:00
+7.0.0-38-generic
+ 15:32:36 up  8:03,  1 user,  load average: 0.19, 0.06, 0.02
+=== REBOOT REQUIREMENT ===
+REBOOT REQUIRED
+libc6
+linux-image-7.0.0-44-generic
+linux-base
+gnome-shell

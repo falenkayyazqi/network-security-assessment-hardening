@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sat Dec  5 14:42:07 2026 as: /usr/lib/nmap/nmap -Pn -n -sS -p- -T4 -&#45;reason -oA /home/kali/nsa-work/evidence/retest/nmap/tcp-full 192.168.82.129 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -Pn -n -sS -p- -T4 -&#45;reason -oA /home/kali/nsa-work/evidence/retest/nmap/tcp-full 192.168.82.129" start="1796456527" startstr="Sat Dec  5 14:42:07 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.82.129" addrtype="ipv4"/>
+<address addr="00:0C:29:EE:FE:DC" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1796456527" endtime="1796456614"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.82.129" addrtype="ipv4"/>
+<address addr="00:0C:29:EE:FE:DC" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65533">
+<extrareasons reason="no-response" count="65533" proto="tcp" ports="1-21,23-79,81-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" method="table" conf="3"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+</ports>
+<times srtt="484" rttvar="370" to="100000"/>
+</host>
+<runstats><finished time="1796456615" timestr="Sat Dec  5 14:43:35 2026" summary="Nmap done at Sat Dec  5 14:43:35 2026; 1 IP address (1 host up) scanned in 87.82 seconds" elapsed="87.82" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

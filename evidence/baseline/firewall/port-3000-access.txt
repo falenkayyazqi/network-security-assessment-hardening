@@ -1,0 +1,16 @@
+2026-12-04T21:33:59+07:00
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 14:35:14 GMT
+Content-type: text/html; charset=utf-8
+Content-Length: 327
+
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-04 21:33 +0700
+Nmap scan report for 192.168.82.129
+Host is up, received arp-response (0.00039s latency).
+
+PORT     STATE SERVICE REASON
+3000/tcp open  ppp     syn-ack ttl 64
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds

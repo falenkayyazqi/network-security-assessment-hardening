@@ -1,50 +1,21 @@
-# Network Security Assessment
+# Network Security Assessment & Hardening
 
-Audit dan hardening Ubuntu Server di lab VMware. Pengujian mencakup SSH, UFW, Nginx, dan pemindaian port dari Kali Linux.
+Pengecekan keamanan satu VM Ubuntu Server di VMware, dijalankan dari VM Kali Linux. Tiap masalah diukur, diperbaiki, lalu diuji ulang dengan perintah yang sama.
 
-**Lab**
+Kali: `192.168.82.130`. Ubuntu (target): `192.168.82.129`.
 
-| Perangkat | Alamat |
-|---|---|
-| Kali Linux | `192.168.82.130` |
-| Ubuntu Server | `192.168.82.129` |
-| Subnet | `192.168.82.0/24` |
+| ID | Temuan | Severity | Sebelum | Sesudah |
+|---|---|---|---|---|
+| F-01 | SSH menerima password | Medium | Password aktif, Nmap menampilkan `publickey` dan `password` | Hanya `publickey`, login dengan key berhasil |
+| F-02 | Port 3000 diizinkan untuk satu subnet | Low | Rule ada, listener uji terjangkau (`open`) | Rule dihapus, port `filtered` |
+| F-03 | Versi Nginx terlihat, header keamanan kosong | Low | `Server: nginx/1.28.3`, tiga header tidak ada | `Server: nginx`, tiga header ada |
 
-Detail sistem ada di [`evidence/environment.txt`](evidence/environment.txt).
+Isi repo: [laporan](reports/assessment-report.id.md), [temuan](findings/), [evidence](evidence/README.id.md) dan [skrip scan](scripts/README.id.md).
 
-## Hasil
+Catatan:
 
-| Area | Hasil |
-|---|---|
-| SSH | Password authentication dan root login dinonaktifkan. Public-key login berhasil untuk akun `user`. |
-| UFW | Aktif. Incoming default `deny`, outgoing default `allow`. |
-| Nginx | Service aktif, `nginx -t` berhasil, `server_tokens off`, dan tiga security headers terpasang. |
-| HTTP | Mengembalikan `200 OK` dengan header `Server: nginx`. |
-| Nmap | TCP/22 dan TCP/80 terbuka; TCP/3000 tertutup; 65.532 port berstatus `filtered`. |
+- Kondisi "sebelum" F-01 dan F-03 dibuat sengaja untuk pengujian. Password SSH dinyalakan sementara, `server_tokens` diubah ke `on`, header dimatikan. Itu bukan setelan asli server. Rule UFW di F-02 memang sudah ada sebelumnya.
+- Paket sistem ter-update otomatis (`unattended-upgrades`) di antara dua pengujian, lalu VM di-reboot. Kenaikan skor Lynis jadi tidak bisa dianggap hasil hardening. Detail di [bagian 4 laporan](reports/assessment-report.id.md#4-perubahan-antara-baseline-dan-retest).
+- Satu host, scan TCP saja, di lab. Bukan pentest produksi.
 
-UFW masih mengizinkan TCP/3000 dari subnet lab untuk kebutuhan proyek berikutnya. Belum ada service yang menggunakan port tersebut, sehingga Nmap menandainya `closed`. Jika service dijalankan, port itu dapat diakses dari subnet lab.
-
-## Findings
-
-- [SSH Hardening](findings/ssh-hardening.id.md)
-- [UFW Hardening](findings/firewall-hardening.id.md)
-- [Nginx Hardening](findings/nginx-hardening.id.md)
-- [Laporan Penilaian Keamanan](reports/it-security-hardening-assessment.id.md)
-
-## Evidence
-
-Folder [`evidence/`](evidence/) berisi output konfigurasi, hasil konektivitas, Nmap, dan screenshot. Hasil reconnaissance awal tersimpan di [`recon/`](recon/).
-
-Screenshot utama:
-
-| Pengujian | Bukti |
-|---|---|
-| SSH configuration | ![SSH configuration](evidence/Screenshots/ssh-configuration.png) |
-| SSH key authentication | ![SSH key authentication](evidence/Screenshots/ssh-key-authentication.png) |
-| UFW | ![UFW status](evidence/Screenshots/ufw-status.png) |
-| Nginx | ![Nginx configuration](evidence/Screenshots/nginx-configuration.png) |
-| HTTP headers | ![HTTP headers](evidence/Screenshots/http-headers.png) |
-| Nmap service scan | ![Service scan](evidence/Screenshots/service-scan.png) |
-| Full TCP scan | ![TCP scan](evidence/Screenshots/tcp-scan.png) |
-
-[English version](README.md)
+[English](README.md)

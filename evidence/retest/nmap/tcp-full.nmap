@@ -1,0 +1,10 @@
+# Nmap 7.99 scan initiated Sat Dec  5 14:42:07 2026 as: /usr/lib/nmap/nmap -Pn -n -sS -p- -T4 --reason -oA /home/kali/nsa-work/evidence/retest/nmap/tcp-full 192.168.82.129
+Nmap scan report for 192.168.82.129
+Host is up, received arp-response (0.00048s latency).
+Not shown: 65533 filtered tcp ports (no-response)
+PORT   STATE SERVICE REASON
+22/tcp open  ssh     syn-ack ttl 64
+80/tcp open  http    syn-ack ttl 64
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+
+# Nmap done at Sat Dec  5 14:43:35 2026 -- 1 IP address (1 host up) scanned in 87.82 seconds

@@ -1,9 +1,0 @@
-# Nmap 7.99 scan initiated Thu Sep 10 08:41:52 2026 as: /usr/lib/nmap/nmap --privileged -oN recon/ssh-open-scan.txt 192.168.82.129
-Nmap scan report for 192.168.82.129
-Host is up (0.00020s latency).
-Not shown: 999 closed tcp ports (reset)
-PORT   STATE SERVICE
-22/tcp open  ssh
-MAC Address: 00:0C:29:EE:FE:DC (VMware)
-
-# Nmap done at Thu Sep 10 08:41:57 2026 -- 1 IP address (1 host up) scanned in 4.68 seconds

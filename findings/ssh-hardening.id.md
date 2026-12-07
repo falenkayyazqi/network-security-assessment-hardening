@@ -1,40 +1,37 @@
-# SSH Hardening
+# F-01: SSH menerima password
 
-Ubuntu Server `192.168.82.129` diuji dari Kali Linux `192.168.82.130` melalui subnet lab `192.168.82.0/24`.
+Severity: Medium. Status: diperbaiki.
 
-## Konfigurasi
+Password bisa ditebak lewat SSH yang terjangkau. Paparannya terbatas di subnet lab.
 
-Catatan awal proyek menyebut password authentication aktif, `PermitRootLogin prohibit-password`, dan `MaxAuthTries 6`. Konfigurasi efektif setelah hardening tercatat sebagai berikut:
+## Sebelum (4 Des)
 
-| Parameter | Nilai |
-|---|---|
-| `PermitRootLogin` | `no` |
-| `MaxAuthTries` | `3` |
-| `PubkeyAuthentication` | `yes` |
-| `PasswordAuthentication` | `no` |
-| `KbdInteractiveAuthentication` | `no` |
-| SSH service | `active` |
+Kondisi ini dibuat sengaja untuk pengujian, bukan setelan asli server.
 
-Validasi `sshd -t` berhasil. Rinciannya ada di [`../evidence/ssh-hardening.txt`](../evidence/ssh-hardening.txt).
+| Setelan | Sebelum | Sesudah |
+|---|---|---|
+| `PasswordAuthentication` | `yes` | `no` |
+| `KbdInteractiveAuthentication` | `no` | `no` |
+| `PermitRootLogin` | `no` | `no` |
+| `PubkeyAuthentication` | `yes` | `yes` |
+| `MaxAuthTries` | `6` | `3` |
 
-![SSH configuration](../evidence/Screenshots/ssh-configuration.png)
+Login password ke akun sementara `nsa_test` berhasil. Nmap `ssh-auth-methods` menampilkan `publickey` dan `password`.
 
-## Uji Login
+![Login password sebelum perbaikan](../evidence/Screenshots/01-ssh-baseline-password.png)
 
-Public-key authentication diuji dari Kali dengan password authentication dinonaktifkan pada perintah SSH. Login berhasil untuk akun `user`; output menampilkan `SSH_KEY_AUTH_SUCCESS`, hostname `Falen-Vmware`, dan exit status `0`.
+## Perbaikan
 
-![SSH key authentication](../evidence/Screenshots/ssh-key-authentication.png)
+Password dan keyboard-interactive dimatikan, public key dipertahankan, `MaxAuthTries` diturunkan ke 3.
 
-File [`../evidence/ssh-key-authentication.txt`](../evidence/ssh-key-authentication.txt) berasal dari pengujian sebelumnya dan kolom exit status-nya kosong. Gunakan screenshot di atas sebagai bukti login berhasil.
+## Retest (5 Des)
 
-## Network Scan
+Setelan efektif sesuai kolom "Sesudah". Nmap hanya menampilkan `publickey`. Login key untuk akun `user` berhasil (`SSH_KEY_AUTH_SUCCESS`, exit 0).
 
-Nmap menemukan TCP/22 terbuka dan mengidentifikasi OpenSSH `10.2p1 Ubuntu 2ubuntu3.6`. Hasil scan tersedia di [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) dan [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
+Login password untuk `nsa_test` ditolak dengan `Permission denied (publickey)` (exit 255, 14:39:10 jam Kali). Akunnya masih ada saat itu. Jurnal Ubuntu mencatat `Connection closed by authenticating user nsa_test` pukul 14:40:28, sedangkan akun yang tidak ada dicatat sshd sebagai invalid user. Selisih jam kedua VM sekitar 78 detik. Akun baru dihapus pukul 14:54:46.
 
-![Nmap service scan](../evidence/Screenshots/service-scan.png)
+![Retest SSH](../evidence/Screenshots/02-ssh-retest-authentication.png)
 
-## Hasil
+Evidence: [`sshd-effective`](../evidence/baseline/ssh/sshd-effective.txt) dan [`password-login`](../evidence/baseline/ssh/password-login.txt) (sebelum), [`sshd-effective`](../evidence/retest/ssh/sshd-effective.txt), [`key-auth`](../evidence/retest/ssh/key-auth.txt), [`password-auth`](../evidence/retest/ssh/password-auth.txt), [`auth-journal`](../evidence/retest/ssh/auth-journal.txt) dan [`ssh-auth-diff`](../evidence/comparison/ssh-auth-diff.txt) (sesudah).
 
-Password authentication dan root login langsung sudah dinonaktifkan. Login menggunakan SSH key berhasil untuk akun yang diuji, sementara batas percobaan autentikasi diturunkan menjadi tiga kali.
-
-[English version](ssh-hardening.md)
+[English](ssh-hardening.md)

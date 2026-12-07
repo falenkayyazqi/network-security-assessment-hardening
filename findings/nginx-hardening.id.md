@@ -1,38 +1,25 @@
-# Nginx Hardening
+# F-03: Versi Nginx terlihat dan header keamanan kosong
 
-Nginx pada Ubuntu Server `192.168.82.129` diuji dari Kali Linux `192.168.82.130`.
+Severity: Low. Status: diperbaiki.
 
-## Konfigurasi
+Versi lengkap memberi tahu pihak luar software apa yang jalan. Header yang kosong membuat beberapa perlindungan di sisi browser tidak aktif. Dampaknya terbatas dan tidak memberi akses langsung ke sistem.
 
-Nginx aktif dan `nginx -t` berhasil. Konfigurasi menggunakan `server_tokens off` dan tiga HTTP security headers:
+## Sebelum (4 Des)
 
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: SAMEORIGIN`
-- `Referrer-Policy: Strict-origin-when-cross-origin`
+Dibuat sengaja untuk pengujian: `server_tokens on` dan tiga baris `add_header` dikomentari. Hasilnya `Server: nginx/1.28.3` tanpa `X-Content-Type-Options`, `X-Frame-Options` dan `Referrer-Policy`.
 
-Detailnya ada di [`../evidence/nginx-configuration.txt`](../evidence/nginx-configuration.txt).
+![Header sebelum perbaikan](../evidence/Screenshots/05-nginx-baseline-headers.png)
 
-![Nginx configuration](../evidence/Screenshots/nginx-configuration.png)
+## Perbaikan
 
-## Uji HTTP
+`server_tokens off`, ditambah tiga header: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` dan `Referrer-Policy: Strict-origin-when-cross-origin`.
 
-Endpoint mengembalikan `HTTP/1.1 200 OK`. Header yang terlihat:
+## Retest (5 Des)
 
-```http
-Server: nginx
-X-Content-Type-Options: nosniff
-X-Frame-Options: SAMEORIGIN
-Referrer-Policy: Strict-origin-when-cross-origin
-```
+Respons tetap `200 OK` dengan `Server: nginx` dan ketiga header. `server_tokens off` hanya menyembunyikan versi, header `Server` tetap dikirim. Retest berjalan di Nginx `1.28.3-2ubuntu1.14`, sedangkan baseline di `.11` ([bagian 4 laporan](../reports/assessment-report.id.md#4-perubahan-antara-baseline-dan-retest)).
 
-Hasil lengkap: [`../evidence/http-headers.txt`](../evidence/http-headers.txt).
+![Header setelah perbaikan](../evidence/Screenshots/06-nginx-retest-headers.png)
 
-![HTTP response headers](../evidence/Screenshots/http-headers.png)
+Evidence: [`http-headers`](../evidence/baseline/nginx/http-headers.txt) dan [`nginx-config`](../evidence/baseline/nginx/nginx-config.txt) (sebelum), [`http-headers`](../evidence/retest/nginx/http-headers.txt), [`nginx-config`](../evidence/retest/nginx/nginx-config.txt), [`final-state`](../evidence/retest/final-state.txt) dan [`http-headers-diff`](../evidence/comparison/http-headers-diff.txt) (sesudah).
 
-## Hasil
-
-`server_tokens off` menyembunyikan versi lengkap Nginx dari header `Server`. Ketiga security headers juga muncul pada respons yang diuji.
-
-Catatan proyek menyebut versi Nginx sebelumnya tampil sebagai `nginx/1.28.3 (Ubuntu)`.
-
-[English version](nginx-hardening.md)
+[English](nginx-hardening.md)

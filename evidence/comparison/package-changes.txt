@@ -1,0 +1,331 @@
+# Package changes between the baseline and retest Lynis runs
+# Derived from installed_packages_array and vulnerable_package[] in:
+#   baseline/lynis/report.dat  (Lynis started 2026-12-04 22:05)
+#   retest/lynis/report.dat    (Lynis started 2026-12-05 14:17)
+# apt-history-tail.txt shows the unattended-upgrade transactions on 5 Dec. This file shows the resulting package differences.
+
+Packages flagged vulnerable by Lynis (PKGS-7392): baseline=152  retest=0
+Installed packages: baseline=1963  retest=1964
+Packages with a different version: 155   added: 8   removed: 7
+
+Selected packages (name: baseline -> retest)
+  nginx: 1.28.3-2ubuntu1.11 -> 1.28.3-2ubuntu1.14
+  nginx-common: 1.28.3-2ubuntu1.11 -> 1.28.3-2ubuntu1.14
+  openssh-server: 1:10.2p1-2ubuntu3.8 -> 1:10.2p1-2ubuntu3.8
+  ufw: 0.36.2-9build1 -> 0.36.2-9build1
+  linux-image-7.0.0-38-generic: 7.0.0-38.38 -> 7.0.0-38.38
+  linux-image-7.0.0-44-generic: (absent) -> 7.0.0-44.44
+
+Kernel packages added: linux-image-7.0.0-44-generic
+Kernel packages removed: linux-image-7.0.0-34-generic
+
+All packages with a different version (name: baseline -> retest)
+  apt: 3.2.0 -> 3.2.1ubuntu0.1
+  apt-transport-https: 3.2.0 -> 3.2.1ubuntu0.1
+  bind9-dnsutils: 1:9.20.24-1ubuntu0.4 -> 1:9.20.24-1ubuntu0.5
+  bind9-host: 1:9.20.24-1ubuntu0.4 -> 1:9.20.24-1ubuntu0.5
+  bind9-libs:amd64: 1:9.20.24-1ubuntu0.4 -> 1:9.20.24-1ubuntu0.5
+  binutils: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  binutils-common:amd64: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  binutils-x86-64-linux-gnu: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  bpftool: 7.7.0+7.0.0-38.38 -> 7.7.0+7.0.0-44.44
+  bsdextrautils: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  bsdutils: 1:2.41.3-3ubuntu2.2 -> 1:2.41.3-3ubuntu2.4
+  ca-certificates: 20260816ubuntu0.26.04.1 -> 20261130ubuntu0.26.04.1
+  cloud-init: 26.1-0ubuntu3~26.04.1 -> 26.2-0ubuntu1~26.04.2
+  cloud-init-base: 26.1-0ubuntu3~26.04.1 -> 26.2-0ubuntu1~26.04.2
+  eject: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  fdisk: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  gdm3: 50.1-0ubuntu0.1 -> 50.3-0ubuntu0.2
+  gir1.2-gdm-1.0: 50.1-0ubuntu0.1 -> 50.3-0ubuntu0.2
+  gir1.2-gstreamer-1.0:amd64: 1.28.2-1 -> 1.28.2-1ubuntu0.1
+  gir1.2-nm-1.0:amd64: 1.54.3-2ubuntu3.1 -> 1.54.3-2ubuntu3.2
+  gir1.2-soup-3.0:amd64: 3.6.6-1ubuntu0.1 -> 3.6.6-1ubuntu0.3
+  git: 1:2.53.0-1ubuntu1.1 -> 1:2.53.0-1ubuntu1.2
+  git-man: 1:2.53.0-1ubuntu1.1 -> 1:2.53.0-1ubuntu1.2
+  gnome-shell: 50.1-0ubuntu1.2 -> 50.1-0ubuntu1.5
+  gnome-shell-common: 50.1-0ubuntu1.2 -> 50.1-0ubuntu1.5
+  gstreamer1.0-alsa:amd64: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  gstreamer1.0-gl:amd64: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  gstreamer1.0-plugins-base-apps: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  gstreamer1.0-plugins-base:amd64: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  gstreamer1.0-plugins-good:amd64: 1.28.2-2ubuntu0.4 -> 1.28.2-2ubuntu0.6
+  gstreamer1.0-tools: 1.28.2-1 -> 1.28.2-1ubuntu0.1
+  gstreamer1.0-x:amd64: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  gvfs-backends: 1.60.0-1ubuntu0.1 -> 1.60.0-1ubuntu0.2
+  gvfs-common: 1.60.0-1ubuntu0.1 -> 1.60.0-1ubuntu0.2
+  gvfs-daemons: 1.60.0-1ubuntu0.1 -> 1.60.0-1ubuntu0.2
+  gvfs-fuse: 1.60.0-1ubuntu0.1 -> 1.60.0-1ubuntu0.2
+  gvfs-libs:amd64: 1.60.0-1ubuntu0.1 -> 1.60.0-1ubuntu0.2
+  gvfs:amd64: 1.60.0-1ubuntu0.1 -> 1.60.0-1ubuntu0.2
+  heif-gdk-pixbuf:amd64: 1.21.2-3ubuntu0.6 -> 1.21.2-3ubuntu0.7
+  heif-thumbnailer: 1.21.2-3ubuntu0.6 -> 1.21.2-3ubuntu0.7
+  hplip: 3.24.4+dfsg0-0ubuntu8.1 -> 3.24.4+dfsg0-0ubuntu8.4
+  hplip-data: 3.24.4+dfsg0-0ubuntu8.1 -> 3.24.4+dfsg0-0ubuntu8.4
+  jq: 1.8.1-4ubuntu2 -> 1.8.1-4ubuntu2.1
+  krb5-locales: 1.22.1-2ubuntu4.1 -> 1.22.1-2ubuntu4.3
+  libapt-pkg7.0:amd64: 3.2.0 -> 3.2.1ubuntu0.1
+  libasound2-data: 1.2.15.3-1ubuntu1.1 -> 1.2.15.3-1ubuntu1.3
+  libasound2t64:amd64: 1.2.15.3-1ubuntu1.1 -> 1.2.15.3-1ubuntu1.3
+  libatopology2t64:amd64: 1.2.15.3-1ubuntu1.1 -> 1.2.15.3-1ubuntu1.3
+  libbinutils:amd64: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  libblkid1:amd64: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  libbrotli1:amd64: 1.2.0-3build1 -> 1.2.0-3ubuntu0.1
+  libc-bin: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  libc-dev-bin: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  libc-gconv-modules-extra:amd64: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  libc6-dbg:amd64: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  libc6-dev:amd64: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  libc6:amd64: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  libctf-nobfd0:amd64: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  libctf0:amd64: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  libexpat1:amd64: 2.7.4-1ubuntu0.2 -> 2.7.4-1ubuntu0.4
+  libfdisk1:amd64: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  libfreerdp-server3-3:amd64: 3.32.1+dfsg-0ubuntu0.26.04.1 -> 3.33.1+dfsg-0ubuntu0.26.04.1
+  libfreerdp3-3:amd64: 3.32.1+dfsg-0ubuntu0.26.04.1 -> 3.33.1+dfsg-0ubuntu0.26.04.1
+  libgdm1: 50.1-0ubuntu0.1 -> 50.3-0ubuntu0.2
+  libgpgme45:amd64: 2.0.1-2build1 -> 2.0.1-2ubuntu0.1
+  libgphoto2-6t64:amd64: 2.5.33-1ubuntu1.1 -> 2.5.33-1ubuntu1.2
+  libgphoto2-l10n: 2.5.33-1ubuntu1.1 -> 2.5.33-1ubuntu1.2
+  libgphoto2-port12t64:amd64: 2.5.33-1ubuntu1.1 -> 2.5.33-1ubuntu1.2
+  libgprofng0:amd64: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  libgssapi-krb5-2:amd64: 1.22.1-2ubuntu4.1 -> 1.22.1-2ubuntu4.3
+  libgstreamer-gl1.0-0:amd64: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  libgstreamer-plugins-base1.0-0:amd64: 1.28.2-1ubuntu0.1 -> 1.28.2-1ubuntu0.3
+  libgstreamer1.0-0:amd64: 1.28.2-1 -> 1.28.2-1ubuntu0.1
+  libheif-plugin-aomdec:amd64: 1.21.2-3ubuntu0.6 -> 1.21.2-3ubuntu0.7
+  libheif-plugin-aomenc:amd64: 1.21.2-3ubuntu0.6 -> 1.21.2-3ubuntu0.7
+  libheif1:amd64: 1.21.2-3ubuntu0.6 -> 1.21.2-3ubuntu0.7
+  libhpmud0:amd64: 3.24.4+dfsg0-0ubuntu8.1 -> 3.24.4+dfsg0-0ubuntu8.4
+  libjq1:amd64: 1.8.1-4ubuntu2 -> 1.8.1-4ubuntu2.1
+  libjxl-gdk-pixbuf:amd64: 0.11.1-6ubuntu4.2 -> 0.11.1-6ubuntu4.3
+  libjxl0.11:amd64: 0.11.1-6ubuntu4.2 -> 0.11.1-6ubuntu4.3
+  libk5crypto3:amd64: 1.22.1-2ubuntu4.1 -> 1.22.1-2ubuntu4.3
+  libkrb5-3:amd64: 1.22.1-2ubuntu4.1 -> 1.22.1-2ubuntu4.3
+  libkrb5support0:amd64: 1.22.1-2ubuntu4.1 -> 1.22.1-2ubuntu4.3
+  libldb2:amd64: 2:2.11.0+samba4.23.6+dfsg-1ubuntu2.2 -> 2:2.11.0+samba4.23.6+dfsg-1ubuntu2.4
+  libmount1:amd64: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  libmspack0t64:amd64: 0.11-1.1build2 -> 0.11-1.1ubuntu0.26.04.1
+  libnfs14:amd64: 5.0.2-1ubuntu1.1 -> 5.0.2-1ubuntu1.2
+  libnghttp2-14:amd64: 1.68.0-2ubuntu0.2 -> 1.68.0-2ubuntu0.3
+  libnm0:amd64: 1.54.3-2ubuntu3.1 -> 1.54.3-2ubuntu3.2
+  libpcap0.8t64:amd64: 1.10.6-1ubuntu1.1 -> 1.10.6-1ubuntu1.2
+  libpcre2-32-0:amd64: 10.46-1build1 -> 10.46-1ubuntu0.1
+  libpcre2-8-0:amd64: 10.46-1build1 -> 10.46-1ubuntu0.1
+  libperl5.40:amd64: 5.40.1-7ubuntu0.3 -> 5.40.1-7ubuntu0.5
+  librest-1.0-0:amd64: 0.10.2-1 -> 0.10.2-1ubuntu0.26.04.1
+  libsane-hpaio:amd64: 3.24.4+dfsg0-0ubuntu8.1 -> 3.24.4+dfsg0-0ubuntu8.4
+  libsasl2-2:amd64: 2.1.28+dfsg1-9ubuntu3 -> 2.1.28+dfsg1-9ubuntu3.1
+  libsasl2-modules-db:amd64: 2.1.28+dfsg1-9ubuntu3 -> 2.1.28+dfsg1-9ubuntu3.1
+  libsasl2-modules-gssapi-mit:amd64: 2.1.28+dfsg1-9ubuntu3 -> 2.1.28+dfsg1-9ubuntu3.1
+  libsasl2-modules:amd64: 2.1.28+dfsg1-9ubuntu3 -> 2.1.28+dfsg1-9ubuntu3.1
+  libsframe3:amd64: 2.46-3ubuntu2 -> 2.46-3ubuntu2.1
+  libslang2:amd64: 2.3.3-5build1 -> 2.3.3-5ubuntu0.1
+  libsmartcols1:amd64: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  libsmbclient0:amd64: 2:4.23.6+dfsg-1ubuntu2.2 -> 2:4.23.6+dfsg-1ubuntu2.4
+  libsndfile1:amd64: 1.2.2-4 -> 1.2.2-4ubuntu0.26.04.1
+  libsnmp-base: 5.9.4+dfsg-2ubuntu3 -> 5.9.4+dfsg-2ubuntu3.1
+  libsnmp40t64:amd64: 5.9.4+dfsg-2ubuntu3 -> 5.9.4+dfsg-2ubuntu3.1
+  libsoup-3.0-0:amd64: 3.6.6-1ubuntu0.1 -> 3.6.6-1ubuntu0.3
+  libsoup-3.0-common: 3.6.6-1ubuntu0.1 -> 3.6.6-1ubuntu0.3
+  libspeex1:amd64: 1.2.1-3build1 -> 1.2.1-3ubuntu0.26.04.1
+  libsqlite3-0:amd64: 3.46.1-9ubuntu0.3 -> 3.46.1-9ubuntu0.5
+  libssl-dev:amd64: 3.5.5-1ubuntu3.7 -> 3.5.5-1ubuntu3.8
+  libssl3t64:amd64: 3.5.5-1ubuntu3.7 -> 3.5.5-1ubuntu3.8
+  libtalloc2:amd64: 2:2.4.3+samba4.23.6+dfsg-1ubuntu2.2 -> 2:2.4.3+samba4.23.6+dfsg-1ubuntu2.4
+  libtdb1:amd64: 2:1.4.14+samba4.23.6+dfsg-1ubuntu2.2 -> 2:1.4.14+samba4.23.6+dfsg-1ubuntu2.4
+  libtevent0t64:amd64: 2:0.17.1+samba4.23.6+dfsg-1ubuntu2.2 -> 2:0.17.1+samba4.23.6+dfsg-1ubuntu2.4
+  libtiff6:amd64: 4.7.0-3ubuntu5 -> 4.7.0-3ubuntu5.2
+  libuuid1:amd64: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  libwbclient0:amd64: 2:4.23.6+dfsg-1ubuntu2.2 -> 2:4.23.6+dfsg-1ubuntu2.4
+  libwinpr3-3:amd64: 3.32.1+dfsg-0ubuntu0.26.04.1 -> 3.33.1+dfsg-0ubuntu0.26.04.1
+  libxi6:amd64: 2:1.8.2-2 -> 2:1.8.2-2ubuntu0.26.04.1
+  libxrender1:amd64: 1:0.9.12-1build1 -> 1:0.9.12-1ubuntu0.26.04.1
+  linux-generic-hwe-24.04: 7.0.0-38.38 -> 7.0.0-44.44
+  linux-generic-hwe-26.04: 7.0.0-38.38 -> 7.0.0-44.44
+  linux-headers-generic-hwe-26.04: 7.0.0-38.38 -> 7.0.0-44.44
+  linux-image-generic-hwe-26.04: 7.0.0-38.38 -> 7.0.0-44.44
+  linux-libc-dev:amd64: 7.0.0-38.38 -> 7.0.0-44.44
+  linux-perf: 7.0.0-38.38 -> 7.0.0-44.44
+  linux-tools-common: 7.0.0-38.38 -> 7.0.0-44.44
+  locales: 2.43-2ubuntu2.4 -> 2.43-2ubuntu2.7
+  login: 1:4.16.0-2+really2.41.3-3ubuntu2.2 -> 1:4.16.0-2+really2.41.3-3ubuntu2.4
+  mount: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  network-manager: 1.54.3-2ubuntu3.1 -> 1.54.3-2ubuntu3.2
+  network-manager-config-connectivity-ubuntu: 1.54.3-2ubuntu3.1 -> 1.54.3-2ubuntu3.2
+  network-manager-l10n: 1.54.3-2ubuntu3.1 -> 1.54.3-2ubuntu3.2
+  nginx: 1.28.3-2ubuntu1.11 -> 1.28.3-2ubuntu1.14
+  nginx-common: 1.28.3-2ubuntu1.11 -> 1.28.3-2ubuntu1.14
+  openssl: 3.5.5-1ubuntu3.7 -> 3.5.5-1ubuntu3.8
+  openssl-provider-legacy: 3.5.5-1ubuntu3.7 -> 3.5.5-1ubuntu3.8
+  perl: 5.40.1-7ubuntu0.3 -> 5.40.1-7ubuntu0.5
+  perl-base: 5.40.1-7ubuntu0.3 -> 5.40.1-7ubuntu0.5
+  perl-modules-5.40: 5.40.1-7ubuntu0.3 -> 5.40.1-7ubuntu0.5
+  printer-driver-hpcups: 3.24.4+dfsg0-0ubuntu8.1 -> 3.24.4+dfsg0-0ubuntu8.4
+  printer-driver-postscript-hp: 3.24.4+dfsg0-0ubuntu8.1 -> 3.24.4+dfsg0-0ubuntu8.4
+  python3-jwt: 2.10.1-4ubuntu1.3 -> 2.10.1-4ubuntu1.5
+  python3-oauthlib: 3.3.1-1build1 -> 3.3.1-1ubuntu0.1
+  python3-pil:amd64: 12.1.1-2ubuntu1.3 -> 12.1.1-2ubuntu1.6
+  rfkill: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  rsync: 3.4.1+ds1-7ubuntu0.3 -> 3.5.2+ds1-2ubuntu0.26.04.1
+  rsyslog: 8.2512.0-1ubuntu4.2 -> 8.2512.0-1ubuntu4.4
+  rust-coreutils: 0.8.0-0ubuntu3 -> 0.10.0-1ubuntu2~26.04.1
+  samba-libs:amd64: 2:4.23.6+dfsg-1ubuntu2.2 -> 2:4.23.6+dfsg-1ubuntu2.4
+  tzdata: 2026e-0ubuntu0.26.04.1 -> 2026f-0ubuntu0.26.04.1
+  util-linux: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  uuid-runtime: 2.41.3-3ubuntu2.2 -> 2.41.3-3ubuntu2.4
+  zip: 3.0-15ubuntu3 -> 3.0-15ubuntu3.1
+
+Packages flagged vulnerable at baseline
+  apt
+  apt-transport-https
+  bind9-dnsutils
+  bind9-host
+  bind9-libs
+  binutils
+  binutils-common
+  binutils-x86-64-linux-gnu
+  bpftool
+  bsdextrautils
+  bsdutils
+  ca-certificates
+  cloud-init
+  cloud-init-base
+  eject
+  fdisk
+  gdm3
+  gir1.2-gdm-1.0
+  gir1.2-gstreamer-1.0
+  gir1.2-nm-1.0
+  gir1.2-soup-3.0
+  git
+  git-man
+  gnome-shell
+  gnome-shell-common
+  gstreamer1.0-alsa
+  gstreamer1.0-gl
+  gstreamer1.0-plugins-base
+  gstreamer1.0-plugins-base-apps
+  gstreamer1.0-plugins-good
+  gstreamer1.0-tools
+  gstreamer1.0-x
+  gvfs
+  gvfs-backends
+  gvfs-common
+  gvfs-daemons
+  gvfs-fuse
+  gvfs-libs
+  heif-gdk-pixbuf
+  heif-thumbnailer
+  hplip
+  hplip-data
+  jq
+  krb5-locales
+  libapt-pkg7.0
+  libasound2-data
+  libasound2t64
+  libatopology2t64
+  libbinutils
+  libblkid1
+  libbrotli1
+  libc-bin
+  libc-dev-bin
+  libc-gconv-modules-extra
+  libc6
+  libc6-dbg
+  libc6-dev
+  libctf-nobfd0
+  libctf0
+  libexpat1
+  libfdisk1
+  libfreerdp-server3-3
+  libfreerdp3-3
+  libgdm1
+  libgpgme45
+  libgphoto2-6t64
+  libgphoto2-l10n
+  libgphoto2-port12t64
+  libgprofng0
+  libgssapi-krb5-2
+  libgstreamer-gl1.0-0
+  libgstreamer-plugins-base1.0-0
+  libgstreamer1.0-0
+  libheif-plugin-aomdec
+  libheif-plugin-aomenc
+  libheif1
+  libhpmud0
+  libjq1
+  libjxl-gdk-pixbuf
+  libjxl0.11
+  libk5crypto3
+  libkrb5-3
+  libkrb5support0
+  libldb2
+  libmount1
+  libmspack0t64
+  libnfs14
+  libnghttp2-14
+  libnm0
+  libpcap0.8t64
+  libpcre2-32-0
+  libpcre2-8-0
+  libperl5.40
+  librest-1.0-0
+  libsane-hpaio
+  libsasl2-2
+  libsasl2-modules
+  libsasl2-modules-db
+  libsasl2-modules-gssapi-mit
+  libsframe3
+  libslang2
+  libsmartcols1
+  libsmbclient0
+  libsndfile1
+  libsnmp-base
+  libsnmp40t64
+  libsoup-3.0-0
+  libsoup-3.0-common
+  libspeex1
+  libsqlite3-0
+  libssl-dev
+  libssl3t64
+  libtalloc2
+  libtdb1
+  libtevent0t64
+  libtiff6
+  libuuid1
+  libwbclient0
+  libwinpr3-3
+  libxi6
+  libxrender1
+  linux-generic-hwe-24.04
+  linux-libc-dev
+  linux-perf
+  linux-tools-common
+  locales
+  login
+  mount
+  network-manager
+  network-manager-config-connectivity-ubuntu
+  network-manager-l10n
+  nginx
+  nginx-common
+  openssl
+  openssl-provider-legacy
+  perl
+  perl-base
+  perl-modules-5.40
+  printer-driver-hpcups
+  printer-driver-postscript-hp
+  python3-jwt
+  python3-oauthlib
+  python3-pil
+  rfkill
+  rsync
+  rsyslog
+  rust-coreutils
+  samba-libs
+  tzdata
+  util-linux
+  uuid-runtime
+  zip

@@ -1,0 +1,23 @@
+# Ubuntu /var/log/apt/history.log, last 20 matching lines (Ubuntu local time, UTC+7).
+# Command: sudo grep -E '^(Start-Date|Commandline|End-Date)' /var/log/apt/history.log | tail -20
+# Only the final transactions are shown, so the first line starts mid-entry and earlier entries are not included.
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:11:39
+Start-Date: 2026-12-05  08:11:45
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:11:46
+Start-Date: 2026-12-05  08:11:51
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:11:59
+Start-Date: 2026-12-05  08:12:03
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:12:04
+Start-Date: 2026-12-05  08:12:07
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:12:08
+Start-Date: 2026-12-05  08:12:11
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:12:11
+Start-Date: 2026-12-05  08:12:15
+Commandline: /usr/bin/unattended-upgrade
+End-Date: 2026-12-05  08:12:17

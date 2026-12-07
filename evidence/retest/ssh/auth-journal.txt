@@ -1,0 +1,13 @@
+# Ubuntu journal (Ubuntu clock, UTC+7), 5 Dec 2026 14:00-15:00, filtered for the temporary account nsa_test.
+# Command: sudo journalctl --since "2026-12-05 14:00" --until "2026-12-05 15:00" | grep -E "nsa_test|userdel|deluser"
+Dec 05 14:40:28 Falen-Vmware sshd-session[87467]: Connection closed by authenticating user nsa_test 192.168.82.130 port 45312 [preauth]
+Dec 05 14:54:46 Falen-Vmware sudo[87759]: user : TTY=/dev/pts/0 ; PWD=/home/user ; USER=root ; COMMAND=/usr/sbin/deluser --remove-home nsa_test
+Dec 05 14:54:46 Falen-Vmware deluser[87765]: Looking for files to backup/remove ...
+Dec 05 14:54:46 Falen-Vmware deluser[87765]: Removing files ...
+Dec 05 14:54:46 Falen-Vmware deluser[87765]: Removing crontab ...
+Dec 05 14:54:46 Falen-Vmware crontab[87771]: (root) LIST (nsa_test)
+Dec 05 14:54:46 Falen-Vmware userdel[87773]: delete user 'nsa_test'
+Dec 05 14:54:46 Falen-Vmware userdel[87773]: delete 'nsa_test' from group 'users'
+Dec 05 14:54:46 Falen-Vmware userdel[87773]: removed group 'nsa_test' owned by 'nsa_test'
+Dec 05 14:54:46 Falen-Vmware userdel[87773]: removed shadow group 'nsa_test' owned by 'nsa_test'
+Dec 05 14:54:46 Falen-Vmware userdel[87773]: delete 'nsa_test' from shadow group 'users'

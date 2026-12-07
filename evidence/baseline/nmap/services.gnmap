@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Fri Dec  4 21:56:00 2026 as: /usr/lib/nmap/nmap -Pn -n -sV --version-light -p22,80,3000 --reason -oA /home/kali/nsa-work/evidence/baseline/nmap/services 192.168.82.129
+Host: 192.168.82.129 ()	Status: Up
+Host: 192.168.82.129 ()	Ports: 22/open/tcp//ssh//OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0)/, 80/open/tcp//http//nginx 1.28.3/, 3000/open/tcp//http//SimpleHTTPServer 0.6 (Python 3.14.4)/
+# Nmap done at Fri Dec  4 21:56:06 2026 -- 1 IP address (1 host up) scanned in 6.32 seconds

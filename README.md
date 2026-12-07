@@ -1,50 +1,21 @@
-# Network Security Assessment
+# Network Security Assessment & Hardening
 
-A security assessment and hardening lab on Ubuntu Server running in VMware. The work covers SSH, UFW, Nginx, and port scanning from Kali Linux.
+Security check of one Ubuntu Server VM in VMware, run from a Kali Linux VM. Each issue was measured, fixed, then tested again with the same commands.
 
-**Lab environment**
+Kali: `192.168.82.130`. Ubuntu (target): `192.168.82.129`.
 
-| Host | Address |
-|---|---|
-| Kali Linux | `192.168.82.130` |
-| Ubuntu Server | `192.168.82.129` |
-| Subnet | `192.168.82.0/24` |
+| ID | Finding | Severity | Before | After |
+|---|---|---|---|---|
+| F-01 | SSH accepts passwords | Medium | Password login on, Nmap lists `publickey` and `password` | `publickey` only, key login works |
+| F-02 | Port 3000 allowed for the whole subnet | Low | Rule present, test listener reachable (`open`) | Rule removed, port `filtered` |
+| F-03 | Nginx version visible, security headers missing | Low | `Server: nginx/1.28.3`, three headers missing | `Server: nginx`, three headers present |
 
-System details are available in [`evidence/environment.txt`](evidence/environment.txt).
+Repo contents: [report](reports/assessment-report.md), [findings](findings/), [evidence](evidence/README.md) and [scan script](scripts/README.md).
 
-## Results
+Notes:
 
-| Area | Result |
-|---|---|
-| SSH | Password authentication and root login disabled. Public-key login succeeded for `user`. |
-| UFW | Active. Incoming default `deny`; outgoing default `allow`. |
-| Nginx | Service active, `nginx -t` passed, `server_tokens off`, and three security headers configured. |
-| HTTP | Returned `200 OK` with `Server: nginx`. |
-| Nmap | TCP/22 and TCP/80 open; TCP/3000 closed; 65,532 ports `filtered`. |
+- The "before" state for F-01 and F-03 was set up on purpose for the test. SSH password login was turned on temporarily, `server_tokens` set to `on`, headers disabled. It is not the server's original configuration. The UFW rules in F-02 were already there.
+- System packages were updated automatically (`unattended-upgrades`) between the two test rounds, then the VM was rebooted. The Lynis score increase cannot be credited to the hardening. Details in [section 4 of the report](reports/assessment-report.md#4-changes-between-baseline-and-retest).
+- One host, TCP scan only, lab environment. Not a production pentest.
 
-UFW still allows TCP/3000 from the lab subnet for a follow-up project. No service is listening on that port, so Nmap reports it as `closed`. Once a service uses the port, it will be reachable from the lab subnet.
-
-## Findings
-
-- [SSH Hardening](findings/ssh-hardening.md)
-- [UFW Hardening](findings/firewall-hardening.md)
-- [Nginx Hardening](findings/nginx-hardening.md)
-- [Full Security Assessment](reports/it-security-hardening-assessment.md)
-
-## Evidence
-
-The [`evidence/`](evidence/) folder contains configuration output, connectivity tests, Nmap results, and screenshots. Initial reconnaissance results are in [`recon/`](recon/).
-
-Key screenshots:
-
-| Test | Evidence |
-|---|---|
-| SSH configuration | ![SSH configuration](evidence/Screenshots/ssh-configuration.png) |
-| SSH key authentication | ![SSH key authentication](evidence/Screenshots/ssh-key-authentication.png) |
-| UFW | ![UFW status](evidence/Screenshots/ufw-status.png) |
-| Nginx | ![Nginx configuration](evidence/Screenshots/nginx-configuration.png) |
-| HTTP headers | ![HTTP headers](evidence/Screenshots/http-headers.png) |
-| Nmap service scan | ![Service scan](evidence/Screenshots/service-scan.png) |
-| Full TCP scan | ![TCP scan](evidence/Screenshots/tcp-scan.png) |
-
-[Versi Bahasa Indonesia](README.id.md)
+[Bahasa Indonesia](README.id.md)

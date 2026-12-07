@@ -1,0 +1,19 @@
+# Derived from the three Lynis report.dat files. Run from the evidence/ folder:
+#   grep -H '^hardening_index=' baseline/lynis/report.dat retest/lynis/report.dat retest/reboot-validation/lynis-report-after-reboot.dat
+#   grep -c '^suggestion\[\]' <same files>
+
+baseline/lynis/report.dat:hardening_index=64
+retest/lynis/report.dat:hardening_index=68
+retest/reboot-validation/lynis-report-after-reboot.dat:hardening_index=69
+
+baseline/lynis/report.dat suggestions=47
+retest/lynis/report.dat suggestions=45
+retest/reboot-validation/lynis-report-after-reboot.dat suggestions=45
+
+# Lynis reboot / vulnerable-package warnings (warning[] lines)
+baseline/lynis/report.dat:
+  warning[]=PKGS-7392|Found one or more vulnerable packages.|-|-|
+retest/lynis/report.dat:
+  warning[]=KRNL-5830|Reboot of system is most likely needed||text:reboot|
+retest/reboot-validation/lynis-report-after-reboot.dat:
+  (none)

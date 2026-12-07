@@ -1,0 +1,6 @@
+2026-12-04T21:02:28+07:00
+maxauthtries 6
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication no

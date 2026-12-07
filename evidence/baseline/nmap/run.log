@@ -1,0 +1,95 @@
+[+] Phase: baseline
+[+] Target: 192.168.82.129
+[+] SSH user: user
+2026-12-04T21:54:32+07:00
+[+] Full TCP scan
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-04 21:54 +0700
+Nmap scan report for 192.168.82.129
+Host is up, received arp-response (0.00029s latency).
+Not shown: 65532 filtered tcp ports (no-response)
+PORT     STATE SERVICE REASON
+22/tcp   open  ssh     syn-ack ttl 64
+80/tcp   open  http    syn-ack ttl 64
+3000/tcp open  ppp     syn-ack ttl 64
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+
+Nmap done: 1 IP address (1 host up) scanned in 87.67 seconds
+[+] Service detection
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-04 21:56 +0700
+Nmap scan report for 192.168.82.129
+Host is up, received arp-response (0.00040s latency).
+
+PORT     STATE SERVICE REASON         VERSION
+22/tcp   open  ssh     syn-ack ttl 64 OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0)
+80/tcp   open  http    syn-ack ttl 64 nginx 1.28.3
+3000/tcp open  http    syn-ack ttl 64 SimpleHTTPServer 0.6 (Python 3.14.4)
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.32 seconds
+[+] SSH algorithm enumeration
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-04 21:56 +0700
+Nmap scan report for 192.168.82.129
+Host is up (0.00035s latency).
+
+PORT   STATE SERVICE
+22/tcp open  ssh
+| ssh2-enum-algos: 
+|   kex_algorithms: (10)
+|       mlkem768x25519-sha256
+|       sntrup761x25519-sha512
+|       sntrup761x25519-sha512@openssh.com
+|       curve25519-sha256
+|       curve25519-sha256@libssh.org
+|       ecdh-sha2-nistp256
+|       ecdh-sha2-nistp384
+|       ecdh-sha2-nistp521
+|       ext-info-s
+|       kex-strict-s-v00@openssh.com
+|   server_host_key_algorithms: (4)
+|       rsa-sha2-512
+|       rsa-sha2-256
+|       ecdsa-sha2-nistp256
+|       ssh-ed25519
+|   encryption_algorithms: (6)
+|       chacha20-poly1305@openssh.com
+|       aes128-gcm@openssh.com
+|       aes256-gcm@openssh.com
+|       aes128-ctr
+|       aes192-ctr
+|       aes256-ctr
+|   mac_algorithms: (10)
+|       umac-64-etm@openssh.com
+|       umac-128-etm@openssh.com
+|       hmac-sha2-256-etm@openssh.com
+|       hmac-sha2-512-etm@openssh.com
+|       hmac-sha1-etm@openssh.com
+|       umac-64@openssh.com
+|       umac-128@openssh.com
+|       hmac-sha2-256
+|       hmac-sha2-512
+|       hmac-sha1
+|   compression_algorithms: (2)
+|       none
+|_      zlib@openssh.com
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.19 seconds
+[+] SSH authentication methods
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-04 21:56 +0700
+Nmap scan report for 192.168.82.129
+Host is up (0.00032s latency).
+
+PORT   STATE SERVICE
+22/tcp open  ssh
+| ssh-auth-methods: 
+|   Supported authentication methods: 
+|     publickey
+|_    password
+MAC Address: 00:0C:29:EE:FE:DC (VMware)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.21 seconds
+[+] HTTP response headers
+2026-12-04T21:56:07+07:00
+[+] Scan completed

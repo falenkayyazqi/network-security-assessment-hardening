@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sat Dec  5 14:43:35 2026 as: /usr/lib/nmap/nmap -Pn -n -sV -&#45;version-light -p22,80,3000 -&#45;reason -oA /home/kali/nsa-work/evidence/retest/nmap/services 192.168.82.129 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -Pn -n -sV -&#45;version-light -p22,80,3000 -&#45;reason -oA /home/kali/nsa-work/evidence/retest/nmap/services 192.168.82.129" start="1796456615" startstr="Sat Dec  5 14:43:35 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="3" services="22,80,3000"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.82.129" addrtype="ipv4"/>
+<address addr="00:0C:29:EE:FE:DC" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1796456615" endtime="1796456622"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.82.129" addrtype="ipv4"/>
+<address addr="00:0C:29:EE:FE:DC" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="10.2p1 Ubuntu 2ubuntu3.8" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:10.2p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx</cpe></service></port>
+<port protocol="tcp" portid="3000"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="ppp" method="table" conf="3"/></port>
+</ports>
+<times srtt="371" rttvar="2936" to="100000"/>
+</host>
+<runstats><finished time="1796456622" timestr="Sat Dec  5 14:43:42 2026" summary="Nmap done at Sat Dec  5 14:43:42 2026; 1 IP address (1 host up) scanned in 7.67 seconds" elapsed="7.67" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

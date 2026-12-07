@@ -1,38 +1,25 @@
-# Nginx Hardening
+# F-03: Nginx version visible and security headers missing
 
-Nginx on Ubuntu Server `192.168.82.129` was tested from Kali Linux `192.168.82.130`.
+Severity: Low. Status: fixed.
 
-## Configuration
+The full version tells outsiders which software runs. Missing headers leave some browser-side protections off. The impact is limited and gives no direct access to the system.
 
-Nginx is active and `nginx -t` passed. The configuration sets `server_tokens off` and includes three HTTP security headers:
+## Before (4 Dec)
 
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: SAMEORIGIN`
-- `Referrer-Policy: Strict-origin-when-cross-origin`
+Set up on purpose for the test: `server_tokens on` and the three `add_header` lines commented out. The result was `Server: nginx/1.28.3` without `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy`.
 
-See [`../evidence/nginx-configuration.txt`](../evidence/nginx-configuration.txt) for the configuration output.
+![Headers before the fix](../evidence/Screenshots/05-nginx-baseline-headers.png)
 
-![Nginx configuration](../evidence/Screenshots/nginx-configuration.png)
+## Fix
 
-## HTTP Test
+`server_tokens off`, plus three headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` and `Referrer-Policy: Strict-origin-when-cross-origin`.
 
-The endpoint returned `HTTP/1.1 200 OK` with these headers:
+## Retest (5 Dec)
 
-```http
-Server: nginx
-X-Content-Type-Options: nosniff
-X-Frame-Options: SAMEORIGIN
-Referrer-Policy: Strict-origin-when-cross-origin
-```
+The response stayed `200 OK` with `Server: nginx` and all three headers. `server_tokens off` only hides the version, the `Server` header is still sent. The retest ran on Nginx `1.28.3-2ubuntu1.14`, the baseline on `.11` ([section 4 of the report](../reports/assessment-report.md#4-changes-between-baseline-and-retest)).
 
-Full output: [`../evidence/http-headers.txt`](../evidence/http-headers.txt).
+![Headers after the fix](../evidence/Screenshots/06-nginx-retest-headers.png)
 
-![HTTP response headers](../evidence/Screenshots/http-headers.png)
+Evidence: [`http-headers`](../evidence/baseline/nginx/http-headers.txt) and [`nginx-config`](../evidence/baseline/nginx/nginx-config.txt) (before), [`http-headers`](../evidence/retest/nginx/http-headers.txt), [`nginx-config`](../evidence/retest/nginx/nginx-config.txt), [`final-state`](../evidence/retest/final-state.txt) and [`http-headers-diff`](../evidence/comparison/http-headers-diff.txt) (after).
 
-## Result
-
-`server_tokens off` hides the full Nginx version from the `Server` header. All three tested security headers were present in the response.
-
-Earlier project notes record the previous header value as `nginx/1.28.3 (Ubuntu)`.
-
-[Versi Bahasa Indonesia](nginx-hardening.id.md)
+[Bahasa Indonesia](nginx-hardening.id.md)

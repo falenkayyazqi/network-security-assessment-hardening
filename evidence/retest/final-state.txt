@@ -1,0 +1,69 @@
+2026-12-05T14:56:39+07:00
+Network
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.61.129/24 fe80::20c:29ff:feee:fed2/64 
+ens37            UP             192.168.82.129/24 fe80::43c8:b44f:8a35:e204/64 
+default via 192.168.61.2 dev ens33 proto dhcp src 192.168.61.129 metric 100 
+192.168.61.0/24 dev ens33 proto kernel scope link src 192.168.61.129 metric 100 
+192.168.82.0/24 dev ens37 proto kernel scope link src 192.168.82.129 metric 101 
+Listening ports
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                            
+udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=538,fd=18))                                         
+udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=538,fd=16))                                         
+udp   UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*    users:(("avahi-daemon",pid=1308,fd=12))                                           
+udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1504,fd=4))                                                 
+udp   UNCONN 0      0               [::]:5353         [::]:*    users:(("avahi-daemon",pid=1308,fd=13))                                           
+udp   UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=1504,fd=5))                                                 
+tcp   LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=2881,fd=7))                                                   
+tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1659,fd=3),("systemd",pid=1,fd=392))                           
+tcp   LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=32674,fd=5),("nginx",pid=32673,fd=5),("nginx",pid=19729,fd=5))
+tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=538,fd=17))                                         
+tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=538,fd=19))                                         
+tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1659,fd=4),("systemd",pid=1,fd=395))                           
+tcp   LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=2881,fd=6))                                                   
+tcp   LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=32674,fd=6),("nginx",pid=32673,fd=6),("nginx",pid=19729,fd=6))
+Firewall
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.82.130            
+80/tcp                     ALLOW IN    192.168.82.130            
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.82.130            
+[ 2] 80/tcp                     ALLOW IN    192.168.82.130            
+
+SSH
+sshd config OK
+usepam yes
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+Nginx
+active
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 05 Dec 2026 07:56:40 GMT
+Content-Type: text/html
+Content-Length: 615
+Last-Modified: Fri, 11 Sep 2026 15:02:09 GMT
+Connection: keep-alive
+ETag: "6aa417f1-267"
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: Strict-origin-when-cross-origin
+Accept-Ranges: bytes
+
+Test account
+id: 'nsa_test': no such user
+Port 3000
+No listener on port 3000

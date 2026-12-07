@@ -1,19 +1,43 @@
 # Evidence Index
 
-| File | Description |
+Raw output is kept as captured. Files under `comparison/` are derived from the raw files, with the command at the top of each.
+
+| Location | Contents |
 |---|---|
-| `environment.txt` | Ubuntu OS, network interfaces, routes, memory, and disk |
-| `connectivity.txt` | Kali network details and ping result to Ubuntu |
-| `ssh-hardening.txt` | Effective SSH settings, `sshd -t` result, service state, and listener |
-| `ssh-key-authentication.txt` | Earlier SSH key test output; exit-status field is blank |
-| `ufw-configuration.txt` | UFW status, default policies, and rules |
-| `nginx-configuration.txt` | Version, service state, `nginx -t` result, and configuration |
-| `http-headers.txt` | HTTP response headers |
-| `service-scan.nmap`, `.xml`, `.gnmap` | Nmap results for TCP/22 and TCP/80 |
-| `tcp-scan.nmap`, `.xml`, `.gnmap` | Full TCP port scan results |
-| `configuration-backups.txt` | SSH and Nginx configuration backup details |
-| [`Screenshots/`](Screenshots/) | Configuration and test screenshots |
+| [`environment.md`](environment.md) | Lab hosts, addresses and interfaces |
+| `baseline/ssh/` | Effective SSH settings, `nsa_test` password login, Nmap SSH checks |
+| `baseline/firewall/` | UFW rules, port 3000 listener, access test from Kali |
+| `baseline/nginx/` | HTTP headers and Nginx configuration lines |
+| `baseline/nmap/` | Full TCP scan, service detection, SSH checks, HTTP headers, run log |
+| `baseline/lynis/` | Lynis console output and `report.dat` |
+| `retest/ssh/` | Effective SSH settings, key login, password attempt, Ubuntu journal for the test account |
+| `retest/firewall/` | UFW rules after the change, port 3000 probe |
+| `retest/nginx/` | HTTP headers and Nginx configuration lines |
+| `retest/nmap/` | Same Nmap checks as the baseline, run log |
+| `retest/lynis/` | Lynis console output and `report.dat` |
+| `retest/final-state.txt` | Interfaces, listening ports, UFW, SSH, Nginx, test account and port 3000 state |
+| `retest/reboot-validation/` | State before and after the reboot, plus Lynis after the reboot |
+| `comparison/` | Nmap, header and SSH diffs, [`lynis-index.txt`](comparison/lynis-index.txt), [`package-changes.txt`](comparison/package-changes.txt) and [`apt-history-tail.txt`](comparison/apt-history-tail.txt) |
+| `Screenshots/` | Seven screenshots, listed below |
 
-The successful SSH key login with exit status `0` is shown in `Screenshots/ssh-key-authentication.png`.
+## Screenshots
 
-[Versi Bahasa Indonesia](README.id.md)
+Red boxes were added after capture to mark the relevant lines. The text itself is unchanged.
+
+| File | Shows |
+|---|---|
+| `01-ssh-baseline-password.png` | Password login before the fix (contents of `password-login.txt` with a title line) |
+| `02-ssh-retest-authentication.png` | Key login and password attempt during the retest |
+| `03-firewall-baseline-port-3000.png` | Port 3000 access test before the fix |
+| `04-firewall-retest-port-3000.png` | Timeout and `filtered` on port 3000 during the retest |
+| `05-nginx-baseline-headers.png` | Headers before the fix (contents of `http-headers.txt` with a title line) |
+| `06-nginx-retest-headers.png` | Headers during the retest |
+| `07-network-retest.png` | Ports, SSH methods and services from the retest Nmap run |
+
+## Notes
+
+- `baseline/ssh/` and `baseline/nginx/` hold the first manual captures. `baseline/nmap/` holds the scripted run a few minutes later, so similar files differ only by time.
+- `baseline/nginx/nginx-config-before.txt` is a full `nginx -T` dump showing `server_tokens off` and the three headers, the hardened configuration before the baseline was changed.
+- The Lynis `report.dat` files contain host names, addresses and the full package list.
+
+[Bahasa Indonesia](README.id.md)

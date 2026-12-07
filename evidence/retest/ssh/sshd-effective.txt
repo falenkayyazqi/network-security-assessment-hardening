@@ -1,0 +1,7 @@
+2026-12-05T10:55:27+07:00
+usepam yes
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no

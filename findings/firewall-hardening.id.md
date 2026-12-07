@@ -1,49 +1,27 @@
-# UFW Firewall Hardening
+# F-02: Port 3000 diizinkan untuk satu subnet
 
-UFW pada Ubuntu Server `192.168.82.129` diperiksa dari Kali Linux di jaringan lab.
+Severity: Low. Status: diperbaiki, dengan satu batasan di retest.
 
-## Konfigurasi
+Tidak ada layanan di port 3000, tapi UFW mengizinkannya dari seluruh `192.168.82.0/24`, bersama port 22 dan 80. Rule itu sudah ada sebelum pengujian. Layanan apa pun yang nanti jalan di port itu langsung terjangkau satu subnet.
 
-UFW aktif dengan pengaturan berikut:
+## Sebelum (4 Des)
 
-- Incoming default: `deny`
-- Outgoing default: `allow`
-- Routed traffic: `disabled`
-- Logging: `low`
+Supaya paparannya terlihat, HTTP server Python dijalankan sementara di `192.168.82.129:3000`. Dari Kali, `curl` dapat `200 OK` dan Nmap menampilkan `3000/tcp open` (`syn-ack`).
 
-Aturan yang mengizinkan akses dari `192.168.82.0/24`:
+![Port 3000 sebelum perbaikan](../evidence/Screenshots/03-firewall-baseline-port-3000.png)
 
-| Port | Service | Status |
-|---|---|---|
-| TCP/22 | SSH | Allow |
-| TCP/80 | HTTP/Nginx | Allow |
-| TCP/3000 | Aplikasi proyek lanjutan | Allow |
+## Perbaikan
 
-Detail konfigurasi ada di [`../evidence/ufw-configuration.txt`](../evidence/ufw-configuration.txt).
+Rule port 3000 dihapus. Rule port 22 dan 80 dipersempit dari satu subnet ke host Kali saja (`192.168.82.130`).
 
-![UFW status](../evidence/Screenshots/ufw-status.png)
+## Retest (5 Des)
 
-## Hasil Nmap
+UFW hanya mengizinkan port 22 dan 80 dari `192.168.82.130`. `curl` ke port 3000 timeout (exit 28) dan Nmap menampilkan `3000/tcp filtered` dengan alasan `no-response`. Port tertutup biasa dijawab reset dan ditulis `closed`, jadi `no-response` konsisten dengan paket yang dibuang UFW.
 
-| Port | Hasil |
-|---|---|
-| TCP/22 | `open` |
-| TCP/80 | `open` |
-| TCP/3000 | `closed` |
-| 65.532 port lainnya | `filtered` |
+![Port 3000 setelah perbaikan](../evidence/Screenshots/04-firewall-retest-port-3000.png)
 
-TCP/3000 masih diizinkan untuk kebutuhan proyek berikutnya, tetapi belum ada service yang aktif di port tersebut. Jika nanti digunakan, akses akan terbuka untuk seluruh subnet lab.
+Batasan: retest tidak dijalankan saat listener menyala. Hasilnya membuktikan port diblokir, bukan bahwa layanan yang sedang jalan jadi tidak terjangkau. Untuk membuktikan itu, probe diulang dengan listener sementara dan `ss -lntp` dicatat sebelum dan sesudahnya.
 
-Hasil lengkap: [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) dan [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
+Evidence: [`ufw-before`](../evidence/baseline/firewall/ufw-before.txt), [`listener`](../evidence/baseline/firewall/listener.txt) dan [`port-3000-access`](../evidence/baseline/firewall/port-3000-access.txt) (sebelum), [`ufw-after`](../evidence/retest/firewall/ufw-after.txt), [`port-3000-access`](../evidence/retest/firewall/port-3000-access.txt), [`final-state`](../evidence/retest/final-state.txt), [`port-diff`](../evidence/comparison/port-diff.txt) dan [`service-diff`](../evidence/comparison/service-diff.txt) (sesudah).
 
-![Nmap service scan](../evidence/Screenshots/service-scan.png)
-
-![Full TCP scan](../evidence/Screenshots/tcp-scan.png)
-
-## Tindak Lanjut
-
-Pertahankan aturan untuk service yang memang digunakan. Setelah proyek lanjutan tidak lagi membutuhkan TCP/3000, hapus aturan tersebut.
-
-Catatan proyek menyebut UFW sebelumnya tidak aktif. Konfigurasi yang tercatat saat ini menunjukkan UFW sudah aktif.
-
-[English version](firewall-hardening.md)
+[English](firewall-hardening.md)

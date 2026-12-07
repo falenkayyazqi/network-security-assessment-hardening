@@ -1,0 +1,8 @@
+-Nmap 7.99 scan initiated Fri Dec 04 21:54:32 2026 as: /usr/lib/nmap/nmap -Pn -n -sS -p- -T4 --reason -oA /home/kali/nsa-work/evidence/baseline/nmap/tcp-full 192.168.82.129
++Nmap 7.99 scan initiated Sat Dec 05 14:42:07 2026 as: /usr/lib/nmap/nmap -Pn -n -sS -p- -T4 --reason -oA /home/kali/nsa-work/evidence/retest/nmap/tcp-full 192.168.82.129
+
+ 192.168.82.129, 00:0C:29:EE:FE:DC:
+-Not shown: 65532 filtered ports
++Not shown: 65533 filtered ports
+ PORT     STATE SERVICE VERSION
+-3000/tcp open  ppp

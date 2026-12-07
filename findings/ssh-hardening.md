@@ -1,40 +1,37 @@
-# SSH Hardening
+# F-01: SSH accepts passwords
 
-Ubuntu Server `192.168.82.129` was tested from Kali Linux `192.168.82.130` over the lab subnet `192.168.82.0/24`.
+Severity: Medium. Status: fixed.
 
-## Configuration
+Passwords can be guessed over a reachable SSH service. Exposure is limited to the lab subnet.
 
-Earlier project notes list password authentication as enabled, `PermitRootLogin prohibit-password`, and `MaxAuthTries 6`. The effective configuration after hardening is:
+## Before (4 Dec)
 
-| Setting | Value |
-|---|---|
-| `PermitRootLogin` | `no` |
-| `MaxAuthTries` | `3` |
-| `PubkeyAuthentication` | `yes` |
-| `PasswordAuthentication` | `no` |
-| `KbdInteractiveAuthentication` | `no` |
-| SSH service | `active` |
+This state was set up on purpose for the test. It is not the server's original configuration.
 
-The `sshd -t` syntax check passed. See [`../evidence/ssh-hardening.txt`](../evidence/ssh-hardening.txt).
+| Setting | Before | After |
+|---|---|---|
+| `PasswordAuthentication` | `yes` | `no` |
+| `KbdInteractiveAuthentication` | `no` | `no` |
+| `PermitRootLogin` | `no` | `no` |
+| `PubkeyAuthentication` | `yes` | `yes` |
+| `MaxAuthTries` | `6` | `3` |
 
-![SSH configuration](../evidence/Screenshots/ssh-configuration.png)
+Password login to the temporary account `nsa_test` worked. Nmap `ssh-auth-methods` listed `publickey` and `password`.
 
-## Login Test
+![Password login before the fix](../evidence/Screenshots/01-ssh-baseline-password.png)
 
-Public-key authentication was tested from Kali with password authentication disabled in the SSH client command. Login succeeded for `user`; the output showed `SSH_KEY_AUTH_SUCCESS`, hostname `Falen-Vmware`, and exit status `0`.
+## Fix
 
-![SSH key authentication](../evidence/Screenshots/ssh-key-authentication.png)
+Password and keyboard-interactive logins turned off, public key kept, `MaxAuthTries` lowered to 3.
 
-The earlier [`../evidence/ssh-key-authentication.txt`](../evidence/ssh-key-authentication.txt) file has a blank exit-status field. Use the screenshot above as the successful-login evidence.
+## Retest (5 Dec)
 
-## Network Scan
+Effective settings match the "After" column. Nmap lists `publickey` only. Key login for the account `user` worked (`SSH_KEY_AUTH_SUCCESS`, exit 0).
 
-Nmap found TCP/22 open and identified OpenSSH `10.2p1 Ubuntu 2ubuntu3.6`. Results are in [`../evidence/service-scan.nmap`](../evidence/service-scan.nmap) and [`../evidence/tcp-scan.nmap`](../evidence/tcp-scan.nmap).
+Password login for `nsa_test` was rejected with `Permission denied (publickey)` (exit 255, 14:39:10 on the Kali clock). The account still existed then. The Ubuntu journal logs `Connection closed by authenticating user nsa_test` at 14:40:28, while sshd logs a nonexistent account as an invalid user. The two VMs' clocks differ by about 78 seconds. The account was deleted at 14:54:46.
 
-![Nmap service scan](../evidence/Screenshots/service-scan.png)
+![SSH retest](../evidence/Screenshots/02-ssh-retest-authentication.png)
 
-## Result
+Evidence: [`sshd-effective`](../evidence/baseline/ssh/sshd-effective.txt) and [`password-login`](../evidence/baseline/ssh/password-login.txt) (before), [`sshd-effective`](../evidence/retest/ssh/sshd-effective.txt), [`key-auth`](../evidence/retest/ssh/key-auth.txt), [`password-auth`](../evidence/retest/ssh/password-auth.txt), [`auth-journal`](../evidence/retest/ssh/auth-journal.txt) and [`ssh-auth-diff`](../evidence/comparison/ssh-auth-diff.txt) (after).
 
-Password authentication and direct root login are disabled. SSH key login worked for the tested account, and the authentication-attempt limit is now three.
-
-[Versi Bahasa Indonesia](ssh-hardening.id.md)
+[Bahasa Indonesia](ssh-hardening.id.md)
